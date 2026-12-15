@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Debate Arcade · Group C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&family=Noto+Sans+TC:wght@500;700&display=swap">
+<style>
+:root{--bg:#FAF6EE;--panel:#FFFDF8;--line:#E4DCCB;--ink:#1D2B47;--fg2:#5B667C;--gold:#F2C14E;--gold2:#E0A82E;--goldt:#8A5A00;
+--fd:"Baloo 2","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--fb:"Nunito","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--fz:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.45;-webkit-font-smoothing:antialiased}
+.zh{font-family:var(--fz);color:var(--fg2);font-weight:500;font-size:.8em}
+.wrap{max-width:1180px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));display:grid;gap:16px}
+.hero{position:relative;border-radius:26px;padding:26px 28px;background:radial-gradient(circle at 85% 15%,#34507F 0%,#1D2B47 62%);color:#FAF6EE;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;overflow:hidden}
+.hero .eb{font-family:var(--fd);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-size:.85rem}
+.hero .eb .zh{color:var(--gold);letter-spacing:.04em}
+.hero h1{font-family:var(--fd);font-weight:800;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;margin:6px 0 4px;color:#fff}
+.hero h1 .zh{display:block;color:#C9D3E6;font-size:.42em;margin-top:6px}
+.hero p{margin:6px 0 0;color:#DCE4F2;font-weight:700;max-width:40em}
+.hero p .zh{display:block;color:#B9C5DB}
+.trio{display:flex;align-items:flex-end;gap:4px}
+.trio .talk{width:min(118px,15vw)}
+.trio .talk .cx{width:100%;height:auto}
+.trio .t2{width:min(140px,18vw)}
+.tapnote{position:absolute;right:26px;bottom:10px;font-size:.8rem;font-weight:800;color:#F2C14E}
+.tapnote .zh{color:#C9D3E6}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.games{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.trio{justify-content:center}.tapnote{position:static;text-align:center}}
+.game{background:var(--panel);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;border-top:8px solid var(--c);transition:transform .18s,box-shadow .18s}
+.game:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(29,43,71,.14)}
+.thumb{display:block;line-height:0;background:#1D2B47}
+.thumb svg{width:100%;height:auto;display:block}
+.gbody{padding:14px 18px 16px;display:grid;gap:8px;align-content:start}
+.kind{font-family:var(--fd);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.kind .zh{letter-spacing:.02em;color:var(--c);font-weight:700}
+.game h2{font-family:var(--fd);font-weight:800;font-size:1.7rem;line-height:1.05;margin:0}
+.game h2 .zh{display:block;font-size:.55em;margin-top:2px}
+.game p{margin:0;font-weight:700}
+.game p .zh{display:block;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:99px;background:#F3EEE3;color:var(--ink)}
+.chip .zh{font-size:.9em;margin-left:4px}
+.grow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:8px 22px;border-radius:16px;background:var(--gold);border:2px solid var(--gold2);color:var(--ink);font-family:var(--fd);font-weight:800;font-size:1.25rem;text-decoration:none;box-shadow:0 4px 0 var(--gold2)}
+.play:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold2)}
+.play .zh{color:#5B4300;font-size:.7em}
+.best{font-weight:800;color:var(--fg2);font-size:.9rem}
+.best b{color:var(--goldt);font-family:var(--fd);font-size:1.2em}
+.best .zh{display:block}
+.note{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.note .talk{width:64px;flex:none}
+.note .talk .cx{width:100%;height:auto}
+.note p{margin:0;font-weight:700}
+.note p .zh{display:block}
+@media (prefers-reduced-motion:reduce){.game,.game:hover{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="eco"></div>
+<header class="hero">
+<div><span class="eb">Group C · Grade 9 debate<span class="zh"> · 國三辯論 C 組</span></span>
+<h1>Debate Arcade<span class="zh">辯論遊樂場</span></h1>
+<p>Four real games. Every level practices what we learn in class: support types, strong reasons, signposts and the speech order.<span class="zh">四款真正的遊戲，每一關都在練習課堂上學的：支持證據類型、有力的理由、路標和發言順序。</span></p></div>
+<div class="trio" id="trio"></div>
+<span class="tapnote">💬 Tap us for tips!<span class="zh"> 點我們看提示！</span></span>
+</header>
+<main class="games">
+<article class="game" style="--c:#6D3FC4"><a class="thumb" href="stack/" aria-label="Play Support Stack · 開始玩證據方塊"><svg viewBox="0 0 420 250" role="img" aria-label="Falling blocks"><rect width="420" height="250" fill="#1D2B47"/><rect x="86" y="4" width="248" height="244" rx="8" fill="#26375A"/><rect x="186" y="56" width="22" height="22" rx="4" fill="#F2C14E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><text x="197" y="73" font-size="15" font-weight="800" text-anchor="middle" fill="#1D2B47" font-family="Baloo 2,sans-serif">?</text><rect x="162" y="80" width="22" height="22" rx="4" fill="#F2C14E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><text x="173" y="97" font-size="15" font-weight="800" text-anchor="middle" fill="#1D2B47" font-family="Baloo 2,sans-serif">?</text><rect x="186" y="80" width="22" height="22" rx="4" fill="#F2C14E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><text x="197" y="97" font-size="15" font-weight="800" text-anchor="middle" fill="#1D2B47" font-family="Baloo 2,sans-serif">?</text><rect x="210" y="80" width="22" height="22" rx="4" fill="#F2C14E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><text x="221" y="97" font-size="15" font-weight="800" text-anchor="middle" fill="#1D2B47" font-family="Baloo 2,sans-serif">?</text><rect x="90" y="128" width="22" height="22" rx="4" fill="#6D3FC4" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="258" y="128" width="22" height="22" rx="4" fill="#2563C9" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="282" y="128" width="22" height="22" rx="4" fill="#2563C9" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="90" y="152" width="22" height="22" rx="4" fill="#6D3FC4" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="114" y="152" width="22" height="22" rx="4" fill="#6D3FC4" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="210" y="152" width="22" height="22" rx="4" fill="#B9520B" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="258" y="152" width="22" height="22" rx="4" fill="#2563C9" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="282" y="152" width="22" height="22" rx="4" fill="#2563C9" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="90" y="176" width="22" height="22" rx="4" fill="#6D3FC4" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="114" y="176" width="22" height="22" rx="4" fill="#C2412D" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="138" y="176" width="22" height="22" rx="4" fill="#C2412D" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="162" y="176" width="22" height="22" rx="4" fill="#C2412D" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="210" y="176" width="22" height="22" rx="4" fill="#B9520B" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="234" y="176" width="22" height="22" rx="4" fill="#B9520B" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="258" y="176" width="22" height="22" rx="4" fill="#B9520B" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="90" y="200" width="22" height="22" rx="4" fill="#6D3FC4" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="114" y="200" width="22" height="22" rx="4" fill="#C2412D" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="138" y="200" width="22" height="22" rx="4" fill="#C2412D" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="162" y="200" width="22" height="22" rx="4" fill="#17784E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="186" y="200" width="22" height="22" rx="4" fill="#17784E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="210" y="200" width="22" height="22" rx="4" fill="#17784E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="234" y="200" width="22" height="22" rx="4" fill="#B9520B" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="258" y="200" width="22" height="22" rx="4" fill="#E0A82E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="282" y="200" width="22" height="22" rx="4" fill="#E0A82E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="306" y="200" width="22" height="22" rx="4" fill="#E0A82E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="90" y="224" width="22" height="22" rx="4" fill="#2563C9" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="114" y="224" width="22" height="22" rx="4" fill="#C2412D" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="138" y="224" width="22" height="22" rx="4" fill="#C2412D" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="162" y="224" width="22" height="22" rx="4" fill="#17784E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="186" y="224" width="22" height="22" rx="4" fill="#17784E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="210" y="224" width="22" height="22" rx="4" fill="#17784E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="234" y="224" width="22" height="22" rx="4" fill="#B9520B" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="258" y="224" width="22" height="22" rx="4" fill="#E0A82E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="282" y="224" width="22" height="22" rx="4" fill="#E0A82E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/><rect x="306" y="224" width="22" height="22" rx="4" fill="#E0A82E" stroke="#1D2B47" stroke-opacity=".35" stroke-width="1.5"/></svg></a><div class="gbody"><span class="kind">Tetris-style<span class="zh"> · 俄羅斯方塊</span></span><h2>Support Stack<span class="zh">證據方塊</span></h2><p>Stack the blocks and clear lines. Gold Evidence pieces ask about support types: answer right to blow up two rows!<span class="zh">堆方塊、消橫列。金色證據方塊會問支持證據的類型，答對就炸掉兩排！</span></p><div class="chips"><span class="chip">Support types<span class="zh">支持證據類型</span></span><span class="chip">Language of support<span class="zh">證據句型</span></span><span class="chip">Signposts<span class="zh">路標</span></span></div><div class="grow"><a class="play" href="stack/">▶ Play<span class="zh">開始玩</span></a><span class="best" data-best="stack">No best score yet<span class="zh">還沒有最高分</span></span></div></div></article>
+<article class="game" style="--c:#17784E"><a class="thumb" href="run/" aria-label="Play Reason Run · 開始玩理由大冒險"><svg viewBox="0 0 420 250" role="img" aria-label="A platform level"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD0FF"/><stop offset="1" stop-color="#E6EEFB"/></linearGradient></defs><rect width="420" height="250" fill="url(#sky)"/><circle cx="350" cy="50" r="24" fill="#F2C14E"/><path d="M0 190 Q60 150 120 190 T240 190 T360 190 T480 190 V250 H0z" fill="#9BD3A8"/><rect x="0" y="210" width="420" height="40" fill="#B9520B"/><rect x="0" y="206" width="420" height="8" fill="#17784E"/><g fill="#E0A82E" stroke="#8A5A00" stroke-width="2"><rect x="150" y="110" width="30" height="30" rx="4"/><rect x="180" y="110" width="30" height="30" rx="4" fill="#F2C14E"/><rect x="210" y="110" width="30" height="30" rx="4"/></g><text x="195" y="133" font-size="22" font-weight="800" text-anchor="middle" fill="#1D2B47" font-family="Baloo 2,sans-serif">?</text><g fill="#F2C14E" stroke="#8A5A00" stroke-width="1.5"><path d="M260 92 l5 10 11 1 -8 8 2 11 -10-6 -10 6 2-11 -8-8 11-1z"/><path d="M300 80 l5 10 11 1 -8 8 2 11 -10-6 -10 6 2-11 -8-8 11-1z"/></g><g><ellipse cx="320" cy="196" rx="22" ry="14" fill="#6D3FC4"/><circle cx="313" cy="192" r="4" fill="#fff"/><circle cx="327" cy="192" r="4" fill="#fff"/><circle cx="313" cy="193" r="2" fill="#1D2B47"/><circle cx="327" cy="193" r="2" fill="#1D2B47"/><rect x="276" y="148" width="92" height="24" rx="10" fill="#fff" stroke="#6D3FC4" stroke-width="2"/><text x="322" y="165" font-size="13" font-weight="800" text-anchor="middle" fill="#6D3FC4" font-family="Nunito,sans-serif">I like it!</text></g><rect x="390" y="120" width="5" height="88" fill="#1D2B47"/><path d="M395 122 l24 10 -24 10z" fill="#17784E"/></svg></a><div class="gbody"><span class="kind">Platformer<span class="zh"> · 橫向闖關</span></span><h2>Reason Run<span class="zh">理由大冒險</span></h2><p>Run and jump as Pro or Con. Stomp Weak Reason Blobs, hit ? blocks and find the right signpost door.<span class="zh">扮成正方小熊或反方石虎往前衝。踩扁薄弱理由怪，頂問號磚，找到正確的路標門。</span></p><div class="chips"><span class="chip">Strong vs weak reasons<span class="zh">有力或薄弱的理由</span></span><span class="chip">Support types<span class="zh">支持證據類型</span></span><span class="chip">Signposts<span class="zh">路標</span></span></div><div class="grow"><a class="play" href="run/">▶ Play<span class="zh">開始玩</span></a><span class="best" data-best="run">No best score yet<span class="zh">還沒有最高分</span></span></div></div></article>
+<article class="game" style="--c:#2563C9"><a class="thumb" href="maze/" aria-label="Play Speech Maze · 開始玩演講迷宮"><svg viewBox="0 0 420 250" role="img" aria-label="A maze"><defs><radialGradient id="fog" cx="22%" cy="20%" r="75%"><stop offset="0" stop-color="#FFFDF8" stop-opacity="0"/><stop offset="1" stop-color="#1D2B47" stop-opacity=".75"/></radialGradient></defs><rect width="420" height="250" fill="#1D2B47"/><rect x="93" y="8" width="234" height="234" rx="6" fill="#E6EEFB"/><path d="M119 8v26 M119 34h26 M223 8v26 M197 34h26 M249 34h26 M275 34h26 M93 60h26 M145 34v26 M171 34v26 M171 60h26 M197 60h26 M223 60h26 M249 60h26 M301 34v26 M275 60h26 M119 60v26 M145 60v26 M171 60v26 M145 86h26 M223 60v26 M249 86h26 M275 86h26 M119 86v26 M119 112h26 M145 112h26 M197 86v26 M171 112h26 M197 112h26 M249 86v26 M223 112h26 M275 112h26 M301 112h26 M119 138h26 M171 138h26 M197 138h26 M249 112v26 M275 112v26 M301 138h26 M119 138v26 M171 138v26 M145 164h26 M223 138v26 M249 138v26 M275 138v26 M275 164h26 M119 164v26 M119 190h26 M171 164v26 M145 190h26 M197 164v26 M223 164v26 M249 164v26 M249 190h26 M275 190h26 M119 216h26 M171 190v26 M197 190v26 M223 190v26 M223 216h26 M249 216h26 M301 190v26 M275 216h26 M145 216v26 M197 216v26" stroke="#2563C9" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="150" y="37" width="16" height="20" rx="3" fill="#17784E" stroke="#fff" stroke-width="1.5"/><rect x="228" y="89" width="16" height="20" rx="3" fill="#C2412D" stroke="#fff" stroke-width="1.5"/><rect x="280" y="167" width="16" height="20" rx="3" fill="#17784E" stroke="#fff" stroke-width="1.5"/><rect x="176" y="193" width="16" height="20" rx="3" fill="#C2412D" stroke="#fff" stroke-width="1.5"/><circle cx="106" cy="21" r="8" fill="#F2C14E" stroke="#1D2B47" stroke-width="2"/><rect x="93" y="8" width="234" height="234" fill="url(#fog)"/></svg></a><div class="gbody"><span class="kind">Maze<span class="zh"> · 迷宮</span></span><h2>Speech Maze<span class="zh">演講迷宮</span></h2><p>Collect the 8 speech cards in debate order. Answer questions to open the gates, and watch out for the ghost!<span class="zh">照辯論順序收集 8 張演講卡。答對問題打開關卡，小心幽靈！</span></p><div class="chips"><span class="chip">Speech order<span class="zh">發言順序</span></span><span class="chip">Debate words<span class="zh">辯論用語</span></span><span class="chip">Support types<span class="zh">支持證據類型</span></span></div><div class="grow"><a class="play" href="maze/">▶ Play<span class="zh">開始玩</span></a><span class="best" data-best="maze">No best score yet<span class="zh">還沒有最高分</span></span></div></div></article>
+<article class="game" style="--c:#C2412D"><a class="thumb" href="blaster/" aria-label="Play Fact Blaster 3D · 開始玩事實衝擊波"><svg viewBox="0 0 420 250" role="img" aria-label="A first-person corridor"><rect width="420" height="125" fill="#26375A"/><rect y="125" width="420" height="125" fill="#3B2A55"/><path d="M0 0 L150 85 L150 165 L0 250z" fill="#6D3FC4"/><path d="M420 0 L270 85 L270 165 L420 250z" fill="#5A34A3"/><rect x="150" y="85" width="120" height="80" fill="#2563C9"/><rect x="180" y="100" width="60" height="65" fill="#1D2B47" stroke="#F2C14E" stroke-width="3"/><g stroke="#FFFDF8" stroke-opacity=".25" stroke-width="2"><path d="M0 60 L150 110"/><path d="M0 190 L150 145"/><path d="M420 60 L270 110"/><path d="M420 190 L270 145"/></g><g transform="translate(120 132)"><ellipse cx="0" cy="34" rx="22" ry="6" fill="#000" opacity=".25"/><path d="M-18 30 Q-22 0 0 -6 Q22 0 18 30z" fill="#2BB673"/><circle cx="-7" cy="6" r="6" fill="#fff"/><circle cx="7" cy="6" r="6" fill="#fff"/><circle cx="-6" cy="7" r="3" fill="#1D2B47"/><circle cx="8" cy="7" r="3" fill="#1D2B47"/><path d="M-8 18 q8 6 16 0" stroke="#1D2B47" stroke-width="2.5" fill="none"/><path d="M-16 -2 l-8 -12 M16 -2 l8 -12" stroke="#2BB673" stroke-width="5" stroke-linecap="round"/></g><rect x="60" y="88" width="120" height="26" rx="10" fill="#fff" stroke="#C2412D" stroke-width="2"/><text x="120" y="106" font-size="13" font-weight="800" text-anchor="middle" fill="#C2412D" font-family="Nunito,sans-serif">…because I like it.</text><g stroke="#F2C14E" stroke-width="3"><path d="M210 112 v-12 M210 138 v12 M197 125 h-12 M223 125 h12"/></g><path d="M180 250 L196 196 Q210 186 224 196 L240 250z" fill="#1D2B47" stroke="#F2C14E" stroke-width="3"/><circle cx="210" cy="200" r="7" fill="#F2C14E"/></svg></a><div class="gbody"><span class="kind">First-person 3D<span class="zh"> · 第一人稱 3D</span></span><h2>Fact Blaster 3D<span class="zh">事實衝擊波</span></h2><p>Zap the Fallacy Gremlins that carry weak reasons, but spare the Fact Friends with strong ones!<span class="zh">用事實衝擊波打倒帶著薄弱理由的謬誤小怪，但別打到帶著有力理由的事實朋友！</span></p><div class="chips"><span class="chip">Strong vs weak reasons<span class="zh">有力或薄弱的理由</span></span><span class="chip">Why a reason is weak<span class="zh">理由為什麼薄弱</span></span><span class="chip">Support types<span class="zh">支持證據類型</span></span></div><div class="grow"><a class="play" href="blaster/">▶ Play<span class="zh">開始玩</span></a><span class="best" data-best="blaster">No best score yet<span class="zh">還沒有最高分</span></span></div></div></article>
+</main>
+<div class="note" id="note"><p>Your best scores stay on this iPad. Homework on the Team Board comes first, then play!<span class="zh">最高分會存在這台 iPad 上。先完成隊伍看板上的作業，再來玩！</span></p></div>
+</div>
+<script>
+/* Debate cast — original characters drawn in code (no images).
+   Hoot: owl coach (gold). Pro: Formosan black bear, Affirmative (green). Con: leopard cat, Negative (coral).
+   CAST.svg(who, mood, opts) -> SVG string. who: 'hoot'|'pro'|'con'. mood: 'smile'|'happy'|'think'|'wow'|'oops'. */
+var CAST = (function () {
+  var INK = '#1D2B47', CREAM = '#FFFDF8';
+  function eyes(cx1, cx2, cy, r, mood, lid) {
+    var s = '';
+    if (mood === 'happy') {
+      s += '<path d="M' + (cx1 - r) + ' ' + (cy + 1) + ' Q' + cx1 + ' ' + (cy - r - 1) + ' ' + (cx1 + r) + ' ' + (cy + 1) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+      s += '<path d="M' + (cx2 - r) + ' ' + (cy + 1) + ' Q' + cx2 + ' ' + (cy - r - 1) + ' ' + (cx2 + r) + ' ' + (cy + 1) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+      return s;
+    }
+    var pr = mood === 'wow' ? r * 0.62 : r * 0.5, dx = mood === 'think' ? r * 0.35 : 0, dy = mood === 'think' ? -r * 0.35 : 0;
+    s += '<g class="cx-eyes">';
+    [cx1, cx2].forEach(function (cx) {
+      if (lid) s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="1.6"/>';
+      s += '<circle cx="' + (cx + dx) + '" cy="' + (cy + dy) + '" r="' + pr + '" fill="' + INK + '"/>';
+      s += '<circle cx="' + (cx + dx + pr * 0.35) + '" cy="' + (cy + dy - pr * 0.4) + '" r="' + (pr * 0.32) + '" fill="#fff"/>';
+    });
+    s += '</g>';
+    if (mood === 'oops') s += '<path d="M' + (cx1 - r) + ' ' + (cy - r - 3) + ' l' + (r * 1.6) + ' 3 M' + (cx2 + r) + ' ' + (cy - r - 3) + ' l' + (-r * 1.6) + ' 3" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>';
+    if (mood === 'think') s += '<path d="M' + (cx2 - r) + ' ' + (cy - r - 5) + ' q' + r + ' -4 ' + (r * 2) + ' 0" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>';
+    return s;
+  }
+  function mouth(cx, cy, w, mood, color) {
+    color = color || INK;
+    if (mood === 'happy') return '<path d="M' + (cx - w) + ' ' + cy + ' Q' + cx + ' ' + (cy + w * 1.3) + ' ' + (cx + w) + ' ' + cy + ' Z" fill="#C2412D" stroke="' + color + '" stroke-width="2" stroke-linejoin="round"/>';
+    if (mood === 'wow') return '<ellipse cx="' + cx + '" cy="' + (cy + 2) + '" rx="' + (w * 0.45) + '" ry="' + (w * 0.6) + '" fill="' + INK + '"/>';
+    if (mood === 'oops') return '<path d="M' + (cx - w * 0.8) + ' ' + (cy + 4) + ' q' + (w * 0.4) + ' -4 ' + (w * 0.8) + ' 0 t' + (w * 0.8) + ' 0" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/>';
+    if (mood === 'think') return '<path d="M' + (cx - w * 0.6) + ' ' + (cy + 3) + ' L' + (cx + w * 0.6) + ' ' + (cy + 1) + '" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/>';
+    return '<path d="M' + (cx - w * 0.8) + ' ' + cy + ' Q' + cx + ' ' + (cy + w * 0.9) + ' ' + (cx + w * 0.8) + ' ' + cy + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+  function hoot(mood) {
+    var s = '';
+    s += '<path d="M28 44 L22 18 L42 34 Z" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path d="M92 44 L98 18 L78 34 Z" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="78" rx="40" ry="46" fill="#C98F2E" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<ellipse cx="60" cy="96" rx="25" ry="26" fill="#FBF0D2"/>';
+    s += '<path d="M48 90 q4 4 8 0 M58 98 q4 4 8 0 M50 106 q4 4 8 0 M62 112 q3 3 6 0" fill="none" stroke="#D9B26A" stroke-width="2" stroke-linecap="round"/>';
+    var wing = mood === 'happy' || mood === 'wow' ? 'M22 70 q-14 -14 -8 -30 q10 14 16 22 Z' : 'M22 70 q-8 20 6 40 q4 -20 2 -38 Z';
+    var wing2 = mood === 'happy' || mood === 'wow' ? 'M98 70 q14 -14 8 -30 q-10 14 -16 22 Z' : 'M98 70 q8 20 -6 40 q-4 -20 -2 -38 Z';
+    s += '<path class="cx-wing" d="' + wing + '" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path class="cx-wing" d="' + wing2 + '" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<circle cx="45" cy="58" r="16" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2.2"/>';
+    s += '<circle cx="75" cy="58" r="16" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2.2"/>';
+    s += '<path d="M61 58 h-1" stroke="' + INK + '" stroke-width="3"/>';
+    s += eyes(45, 75, 58, 7, mood, false);
+    s += '<path d="M54 70 L60 80 L66 70 Z" fill="#E0A82E" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    if (mood === 'wow') s += '<ellipse cx="60" cy="84" rx="3" ry="3.4" fill="' + INK + '"/>';
+    s += '<path d="M44 124 l-4 6 M48 124 l0 7 M52 124 l4 6 M68 124 l-4 6 M72 124 l0 7 M76 124 l4 6" stroke="#E0A82E" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M42 26 Q60 12 78 26 L76 32 Q60 22 44 32 Z" fill="' + INK + '"/><rect x="56" y="10" width="8" height="8" rx="2" fill="#F2C14E" stroke="' + INK + '" stroke-width="1.5"/>';
+    return s;
+  }
+  function pro(mood) {
+    var s = '';
+    s += '<circle cx="30" cy="30" r="13" fill="#25324D" stroke="' + INK + '" stroke-width="2.2"/><circle cx="30" cy="30" r="6" fill="#4A5874"/>';
+    s += '<circle cx="90" cy="30" r="13" fill="#25324D" stroke="' + INK + '" stroke-width="2.2"/><circle cx="90" cy="30" r="6" fill="#4A5874"/>';
+    s += '<ellipse cx="60" cy="102" rx="38" ry="30" fill="#25324D" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<path d="M38 86 L60 108 L82 86 L74 86 L60 99 L46 86 Z" fill="#FBF0D2" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>';
+    var arm = mood === 'happy' || mood === 'wow' ? 'M26 96 q-16 -18 -10 -32 q10 4 16 22' : 'M26 92 q-10 16 0 30 q8 -6 8 -20';
+    var arm2 = mood === 'happy' || mood === 'wow' ? 'M94 96 q16 -18 10 -32 q-10 4 -16 22' : 'M94 92 q10 16 0 30 q-8 -6 -8 -20';
+    s += '<path class="cx-wing" d="' + arm + '" fill="#25324D" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path class="cx-wing" d="' + arm2 + '" fill="#25324D" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<circle cx="60" cy="54" r="34" fill="#25324D" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<path d="M30 80 Q60 96 90 80 L92 88 Q60 104 28 88 Z" fill="#17784E" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += '<path d="M78 90 l10 16 l-10 -2 Z" fill="#17784E" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="66" rx="16" ry="12" fill="#D9B98A" stroke="' + INK + '" stroke-width="1.8"/>';
+    s += '<ellipse cx="60" cy="60" rx="6" ry="4.4" fill="' + INK + '"/>';
+    s += eyes(47, 73, 48, 6.5, mood, true);
+    s += mouth(60, 70, 6, mood);
+    return s;
+  }
+  function con(mood) {
+    var s = '';
+    s += '<path d="M30 42 L26 12 L50 30 Z" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/><circle cx="33" cy="27" r="3.2" fill="#FFFDF8"/>';
+    s += '<path d="M90 42 L94 12 L70 30 Z" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/><circle cx="87" cy="27" r="3.2" fill="#FFFDF8"/>';
+    s += '<path class="cx-tail" d="M92 118 q26 -2 22 -30 q-2 -8 -8 -6 q2 22 -16 26" fill="#D9A35B" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path d="M108 92 l6 -2 M110 100 l5 0" stroke="#7A4E1E" stroke-width="3" stroke-linecap="round"/>';
+    s += '<ellipse cx="60" cy="104" rx="32" ry="26" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<ellipse cx="60" cy="108" rx="18" ry="18" fill="#FBF0D2"/>';
+    s += '<circle cx="40" cy="100" r="3.4" fill="#7A4E1E"/><circle cx="82" cy="98" r="3.4" fill="#7A4E1E"/><circle cx="44" cy="116" r="3" fill="#7A4E1E"/><circle cx="78" cy="114" r="3" fill="#7A4E1E"/>';
+    var arm = mood === 'happy' || mood === 'wow' ? 'M32 98 q-14 -16 -8 -30 q10 4 14 20' : 'M32 96 q-8 14 0 26 q6 -6 6 -18';
+    var arm2 = mood === 'happy' || mood === 'wow' ? 'M88 98 q14 -16 8 -30 q-10 4 -14 20' : 'M88 96 q8 14 0 26 q-6 -6 -6 -18';
+    s += '<path class="cx-wing" d="' + arm + '" fill="#D9A35B" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path class="cx-wing" d="' + arm2 + '" fill="#D9A35B" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="56" rx="34" ry="30" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<path d="M52 30 q-2 8 0 16 M60 28 v18 M68 30 q2 8 0 16" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round"/>';
+    s += '<path d="M50 31 q-3 8 -1 15 M70 31 q3 8 1 15" fill="none" stroke="#7A4E1E" stroke-width="1.6" stroke-linecap="round"/>';
+    s += '<path d="M32 80 Q60 94 88 80 L90 88 Q60 102 30 88 Z" fill="#C2412D" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="68" rx="13" ry="9" fill="#FFFDF8" stroke="' + INK + '" stroke-width="1.4"/>';
+    s += '<path d="M56 63 L64 63 L60 68 Z" fill="#E58A7A" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>';
+    s += '<path d="M44 66 l-14 -3 M44 70 l-14 2 M76 66 l14 -3 M76 70 l14 2" stroke="' + INK + '" stroke-width="1.3" stroke-linecap="round"/>';
+    s += eyes(48, 72, 52, 6.5, mood, true);
+    s += mouth(60, 72, 5, mood);
+    return s;
+  }
+  var NAMES = { hoot: ['Coach Hoot', '貓頭鷹教練'], pro: ['Pro the Bear', '正方小熊'], con: ['Con the Cat', '反方石虎'] };
+  function svg(who, mood, opts) {
+    opts = opts || {};
+    mood = mood || 'smile';
+    var body = who === 'pro' ? pro(mood) : who === 'con' ? con(mood) : hoot(mood);
+    var label = NAMES[who] ? NAMES[who][0] + ' · ' + NAMES[who][1] : '';
+    return '<svg class="cx cx-' + who + ' cx-' + mood + (opts.cls ? ' ' + opts.cls : '') + '" viewBox="0 0 120 135" role="img" aria-label="' + label + '"' +
+      (opts.size ? ' width="' + opts.size + '" height="' + Math.round(opts.size * 135 / 120) + '"' : '') + '><g class="cx-body">' + body + '</g></svg>';
+  }
+  var CSS = '.cx{display:block;overflow:visible}.cx .cx-body{transform-origin:60px 130px}' +
+    '.cx.bob .cx-body{animation:cxBob 3.2s ease-in-out infinite}.cx.cheer .cx-body{animation:cxCheer .7s ease-out 2}' +
+    '.cx.shake .cx-body{animation:cxShake .5s ease-in-out 1}.cx .cx-eyes{transform-box:fill-box;transform-origin:center;animation:cxBlink 5s infinite}' +
+    '.cx-con .cx-tail{transform-box:fill-box;transform-origin:0% 100%;animation:cxTail 2.6s ease-in-out infinite}' +
+    '@keyframes cxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}' +
+    '@keyframes cxCheer{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.04)}70%{transform:translateY(0) scale(.98,1.02)}100%{transform:translateY(0)}}' +
+    '@keyframes cxShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}' +
+    '@keyframes cxBlink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}' +
+    '@keyframes cxTail{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}' +
+    '@media (prefers-reduced-motion:reduce){.cx .cx-body,.cx .cx-eyes,.cx-con .cx-tail{animation:none!important}}';
+  return { svg: svg, CSS: CSS, NAMES: NAMES };
+})();
+if (typeof module !== 'undefined') module.exports = CAST;
+
+/* Tap-to-talk for the debate cast. Needs cast.js (CAST) first.
+   Markup: <button type="button" class="talk" data-who="hoot|pro|con" data-talk="KEY" aria-label="Coach Hoot: tap for a tip">SVG</button>
+   Page code: CASTTALK.setTips(function (key, btn) { return [[en, zh], ...]; })   // computed at tap time, so tips can follow the page's state
+   Each tap shows the next tip for that key. The bubble closes on a tap elsewhere, Esc, ×, scroll or resize. */
+var CASTTALK = (function () {
+  var COLORS = { hoot: '#8A5A00', pro: '#17784E', con: '#C2412D' };
+  var tipsFn = function () { return []; };
+  var idx = {}, curBtn = null, box = null, large = false, onShow = null;
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function bubble() {
+    if (box && box.parentNode) return box;
+    box = document.createElement('div');
+    box.id = 'talkBubble'; box.className = 'talkb'; box.hidden = true;
+    box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite');
+    document.body.appendChild(box);
+    return box;
+  }
+  function hide() {
+    if (box) box.hidden = true;
+    if (curBtn) curBtn.setAttribute('aria-expanded', 'false');
+    curBtn = null;
+  }
+  function place(btn) {
+    var b = bubble(), r = btn.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    b.style.left = '0px'; b.style.top = '0px'; b.className = 'talkb' + (large ? ' lg' : '');
+    var w = b.offsetWidth, h = b.offsetHeight;
+    var left = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2));
+    var above = r.top - h - 14 >= 8, below = r.bottom + h + 14 <= vh - 8;
+    var top = above ? r.top - h - 12 : below ? r.bottom + 12 : Math.max(8, Math.min(vh - h - 8, r.top + r.height / 2 - h / 2));
+    b.style.left = Math.round(left) + 'px'; b.style.top = Math.round(top) + 'px';
+    b.classList.add(above ? 'up' : below ? 'down' : 'mid');
+    var ax = Math.max(18, Math.min(w - 18, r.left + r.width / 2 - left));
+    b.style.setProperty('--ax', Math.round(ax) + 'px');
+  }
+  function show(btn, step) {
+    var key = btn.getAttribute('data-talk') || '', who = btn.getAttribute('data-who') || 'hoot';
+    var tips = [];
+    try { tips = (tipsFn(key, btn) || []).filter(function (t) { return t && t[0]; }); } catch (e) { tips = []; }
+    if (!tips.length) return;
+    var i = idx[key] === undefined ? 0 : (idx[key] + (step === 0 ? 0 : 1)) % tips.length;
+    idx[key] = i;
+    var t = tips[i], nm = (window.CAST && CAST.NAMES[who]) || ['', ''];
+    var b = bubble();
+    var refocus = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('tb-next');
+    b.innerHTML = '<div class="tb-hd"><span class="tb-nm" style="color:' + (COLORS[who] || COLORS.hoot) + '">' + esc(nm[0]) + ' <span class="tb-zh">' + esc(nm[1]) + '</span></span>' +
+      '<button type="button" class="tb-x" aria-label="Close · 關閉">×</button></div>' +
+      '<p class="tb-en">' + esc(t[0]) + '</p>' + (t[1] ? '<p class="tb-zh2">' + esc(t[1]) + '</p>' : '') +
+      (tips.length > 1 ? '<div class="tb-ft"><span class="tb-n">' + (i + 1) + ' / ' + tips.length + '</span><button type="button" class="tb-next">Next tip ›<span class="tb-zh"> 下一個</span></button></div>' : '');
+    b.hidden = false;
+    if (curBtn && curBtn !== btn) curBtn.setAttribute('aria-expanded', 'false');
+    curBtn = btn; btn.setAttribute('aria-expanded', 'true');
+    btn.classList.add('talked');
+    btn.classList.remove('talk-hop'); void btn.offsetWidth; btn.classList.add('talk-hop');
+    place(btn);
+    if (refocus) { var nb = b.querySelector('.tb-next'); if (nb) nb.focus(); }
+    if (onShow) { try { onShow(key, btn, i); } catch (e) {} }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var nx = t.closest && t.closest('#talkBubble .tb-next');
+    if (nx) { e.stopPropagation(); if (curBtn) show(curBtn); return; }
+    var x = t.closest && t.closest('#talkBubble .tb-x');
+    if (x) { e.stopPropagation(); hide(); return; }
+    if (t.closest && t.closest('#talkBubble')) return;
+    var btn = t.closest && t.closest('.talk');
+    if (btn) { e.preventDefault(); e.stopPropagation(); if (btn === curBtn && box && !box.hidden) show(btn); else show(btn, idx[btn.getAttribute('data-talk') || ''] === undefined ? 0 : 1); return; }
+    hide();
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && !box.hidden) hide(); }, true);
+  window.addEventListener('resize', hide);
+  window.addEventListener('scroll', function () { if (curBtn && box && !box.hidden) place(curBtn); }, { passive: true, capture: true });
+  var CSS =
+    '.talk{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;position:relative;display:inline-block;line-height:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:16px}' +
+    '.talk:focus-visible{outline:3px solid #2563C9;outline-offset:3px}' +
+    '.talk .cx{pointer-events:none}' +
+    '.talk::after{content:"💬";position:absolute;top:-4px;right:-6px;font-size:15px;line-height:1;background:#FFFDF8;border:2px solid #E0A82E;border-radius:99px;padding:3px 4px;animation:talkPing 2.4s ease-in-out infinite}' +
+    '.talk.talked::after{display:none}' +
+    '.talk-hop{animation:talkHop .45s ease-out}' +
+    '@keyframes talkHop{0%{transform:translateY(0)}35%{transform:translateY(-8px) scale(1.04)}100%{transform:translateY(0)}}' +
+    '@keyframes talkPing{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}' +
+    '.talkb{position:fixed;z-index:9000;width:min(340px,calc(100vw - 16px));background:#FFFDF8;color:#1D2B47;border:2px solid #E0A82E;border-radius:16px;padding:10px 14px 12px;box-shadow:0 12px 32px rgba(29,43,71,.25);font-family:"Nunito","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.4;text-align:left}' +
+    '.talkb.lg{width:min(480px,calc(100vw - 16px));font-size:1.25em}' +
+    '.talkb[hidden]{display:none}' +
+    '.talkb::before{content:"";position:absolute;left:calc(var(--ax,50%) - 9px);width:14px;height:14px;background:#FFFDF8;border:2px solid #E0A82E;transform:rotate(45deg)}' +
+    '.talkb.up::before{bottom:-9px;border-top:0;border-left:0}.talkb.down::before{top:-9px;border-bottom:0;border-right:0}.talkb.mid::before{display:none}' +
+    '.talkb .tb-hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}' +
+    '.talkb .tb-nm{font-family:"Baloo 2","Noto Sans TC",system-ui,sans-serif;font-weight:800;font-size:.82em;letter-spacing:.08em;text-transform:uppercase;flex:1}' +
+    '.talkb .tb-zh{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;letter-spacing:0;text-transform:none;font-weight:700}' +
+    '.talkb .tb-x{appearance:none;border:0;background:#F3EEE3;color:#1D2B47;width:40px;height:40px;border-radius:99px;font-size:22px;line-height:1;cursor:pointer;flex:none}' +
+    '.talkb p{margin:0}.talkb .tb-en{font-weight:700;font-size:1em}' +
+    '.talkb .tb-zh2{margin-top:3px;color:#5B667C;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:.86em;font-weight:500}' +
+    '.talkb .tb-ft{display:flex;align-items:center;gap:8px;margin-top:8px}' +
+    '.talkb .tb-n{color:#646E84;font-size:.82em;font-weight:700;flex:1}' +
+    '.talkb .tb-next{appearance:none;border:2px solid #E0A82E;background:#FBF0D2;color:#1D2B47;border-radius:99px;padding:6px 14px;min-height:40px;font:inherit;font-weight:800;font-size:.86em;cursor:pointer}' +
+    '@media (prefers-reduced-motion:reduce){.talk::after,.talk-hop{animation:none}}';
+  return {
+    setTips: function (fn) { tipsFn = fn; },
+    onShow: function (fn) { onShow = fn; },
+    large: function (on) { large = !!on; },
+    show: show, hide: hide, CSS: CSS,
+    button: function (who, mood, key, opts) {
+      opts = opts || {};
+      var nm = (window.CAST && CAST.NAMES[who]) || ['', ''];
+      return '<button type="button" class="talk' + (opts.cls ? ' ' + opts.cls : '') + '" data-who="' + esc(who) + '" data-talk="' + esc(key) + '" aria-expanded="false" aria-label="' + esc(nm[0] + ': tap for a tip · ' + nm[1] + '：點我看提示') + '">' +
+        CAST.svg(who, mood, { cls: opts.anim || '' }) + '</button>';
+    }
+  };
+})();
+
+/* Debate hub bar: the same four links on every Group C page (slides, roadmap, Team Board, arcade).
+   ECO.bar(current) -> HTML string; current = 'slides' | 'roadmap' | 'board' | 'arcade' | '<game slug>' (a game counts as arcade).
+   Inject ECO.CSS once. Links are absolute so they work from any folder. No student data. */
+var ECO = (function () {
+  var BASE = 'https://sergiopalmag.github.io/english/debate-c/';
+  var BOARD = 'https://script.google.com/a/macros/gl.ckgsh.ntpc.edu.tw/s/AKfycby5gcNLMcFNDrWceswysLYi8VmjlWVj1ibA5bkc7Hhfm6kXQkiq9ND20Zsrfge1CCor/exec';
+  var LINKS = [
+    { k: 'slides', en: 'Slides', zh: '投影片', href: BASE, icon: '<path d="M4 5h16v11H4z"/><path d="M12 16v3M8 21h8"/>' },
+    { k: 'roadmap', en: 'Roadmap', zh: '課程地圖', href: BASE + 'roadmap/', icon: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>' },
+    { k: 'board', en: 'Team Board', zh: '隊伍看板', href: BOARD, icon: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="8.5" r="2.6"/><path d="M16 13.6c2.6-.2 4.6 1.4 5 4.4"/>' },
+    { k: 'arcade', en: 'Arcade', zh: '遊戲區', href: BASE + 'arcade/', icon: '<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="17.5" cy="14" r="1"/>' }
+  ];
+  var GAMES = { stack: 1, run: 1, maze: 1, blaster: 1 };
+  function bar(current, opts) {
+    opts = opts || {};
+    var cur = GAMES[current] ? 'arcade' : current;
+    return '<nav class="eco' + (opts.dark ? ' dark' : '') + (opts.cls ? ' ' + opts.cls : '') + '" aria-label="Debate hub · 辯論課連結">' +
+      '<span class="eco-t">Debate hub<span class="eco-z">辯論課</span></span>' +
+      LINKS.map(function (l) {
+        var on = l.k === cur;
+        return '<a class="eco-a' + (on ? ' on' : '') + '" href="' + l.href + '"' + (on ? ' aria-current="page"' : '') + (l.k === 'board' ? ' target="_top"' : '') + '>' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + l.icon + '</svg>' +
+          '<span>' + l.en + '<span class="eco-z">' + l.zh + '</span></span></a>';
+      }).join('') + '</nav>';
+  }
+  var CSS =
+    '.eco{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;border-radius:16px;background:#FFFDF8;border:2px solid #E4DCCB;font-family:"Nunito","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}' +
+    '.eco .eco-t{font-family:"Baloo 2","Noto Sans TC",system-ui,sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#8A5A00;padding:0 6px;line-height:1.1}' +
+    '.eco .eco-t .eco-z{display:block;letter-spacing:.04em;text-transform:none;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:700}' +
+    '.eco .eco-a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 12px;border-radius:12px;color:#1D2B47;text-decoration:none;font-weight:800;font-size:.92rem;line-height:1.1;border:2px solid transparent}' +
+    '.eco .eco-a svg{width:20px;height:20px;flex:none}' +
+    '.eco .eco-a .eco-z{display:block;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:600;font-size:.76em;color:#5B667C}' +
+    '.eco .eco-a:hover,.eco .eco-a:focus-visible{background:#FBF0D2;border-color:#E0A82E;outline:none}' +
+    '.eco .eco-a.on{background:#1D2B47;color:#FAF6EE}.eco .eco-a.on .eco-z{color:#C9D3E6}' +
+    '.eco.dark{background:rgba(29,43,71,.72);border-color:#3B4D70}.eco.dark .eco-t{color:#F2C14E}.eco.dark .eco-a{color:#FAF6EE}.eco.dark .eco-a .eco-z{color:#C9D3E6}' +
+    '.eco.dark .eco-a:hover,.eco.dark .eco-a:focus-visible{background:#2A3C5F;border-color:#F2C14E}.eco.dark .eco-a.on{background:#F2C14E;color:#1D2B47}.eco.dark .eco-a.on .eco-z{color:#5B4300}' +
+    '@media (max-width:560px){.eco .eco-t{display:none}.eco .eco-a{padding:4px 8px;font-size:.84rem;gap:5px}.eco .eco-a svg{width:18px;height:18px}}';
+  return { bar: bar, CSS: CSS, BASE: BASE, BOARD: BOARD, LINKS: LINKS };
+})();
+
+(function () {
+  var st = document.createElement('style'); st.textContent = CAST.CSS + CASTTALK.CSS + ECO.CSS; document.head.appendChild(st);
+  document.getElementById('eco').innerHTML = ECO.bar('arcade');
+  document.getElementById('trio').innerHTML = CASTTALK.button('pro', 'happy', 'pro', { anim: 'bob' }) + CASTTALK.button('hoot', 'wow', 'hoot', { anim: 'bob', cls: 't2' }) + CASTTALK.button('con', 'smile', 'con', { anim: 'bob' });
+  document.getElementById('note').insertAdjacentHTML('afterbegin', CASTTALK.button('hoot', 'smile', 'note', {}));
+  CASTTALK.large(window.innerWidth >= 1000);
+  var TIPS = {
+    hoot: [['Every game asks questions from our lessons. Read carefully before you tap!', '每個遊戲都會問課堂上學過的問題。先仔細讀，再作答！'],
+      ['A wrong answer shows you why. Read the explanation, then try again.', '答錯會告訴你原因。讀完解釋，再試一次。'],
+      ['Tap ▶ Play on any game. Each one has big buttons for your iPad.', '點任何遊戲的「▶ Play」。每個遊戲都有適合 iPad 的大按鈕。']],
+    pro: [['In Reason Run you can play as me! Stomp the weak reasons.', '在理由大冒險裡可以扮成我！把薄弱的理由踩扁。'],
+      ['A strong reason is logical, specific and convincing.', '有力的理由要合乎邏輯、具體清楚、能說服大多數人。']],
+    con: [['In Fact Blaster, only zap the weak reasons. Strong ones are your friends!', '在事實衝擊波裡，只打薄弱的理由。有力的理由是你的朋友！'],
+      ['Weak reasons are not logical, not specific, or only convince you.', '薄弱的理由：不合邏輯、不夠具體，或只能說服你自己。']],
+    note: [['Your homework is on the Team Board. Tap “Team Board” at the top.', '作業在隊伍看板上。點上方的「Team Board 隊伍看板」。'],
+      ['Speech Maze is great practice for the debate order.', '演講迷宮很適合練習辯論的發言順序。']]
+  };
+  CASTTALK.setTips(function (k) { return TIPS[k] || []; });
+  document.querySelectorAll('[data-best]').forEach(function (el) {
+    var v = null;
+    try { v = JSON.parse(localStorage.getItem('arcade_best_' + el.getAttribute('data-best')) || 'null'); } catch (e) { v = null; }
+    if (v && typeof v.score === 'number' && isFinite(v.score)) el.innerHTML = 'Your best: <b>' + Math.round(v.score).toLocaleString('en-US') + '</b><span class="zh">你的最高分</span>';
+  });
+})();
+</script>
+</body>
+</html>
