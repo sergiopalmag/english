@@ -180,14 +180,45 @@ footer{margin-top:34px;color:var(--muted);font-size:.85rem}
   .signals{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.day{transition:transform .15s}}
+
+/* ---------- tappable characters (Coach Hoot, Pro, Con) ---------- */
+.hero-hd{display:flex;gap:18px;align-items:flex-start}
+.hero-txt{display:grid;gap:16px;min-width:0;flex:1}
+.guide{flex:none;width:132px;display:grid;justify-items:center;gap:4px;margin-top:-6px}
+.guide .talk{width:118px}
+.gcap{font-size:.78rem;font-weight:800;color:var(--gold);text-align:center;line-height:1.2}
+.gcap .zh{display:block;color:#C9D3E6;font-size:.95em;font-weight:500}
+.gcap .gs{display:none}
+.hwbox{position:relative}
+.hwbox.has-talk{padding-right:76px}
+.hwbox .talk{position:absolute;top:8px;right:10px;width:56px}
+.boxhd{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.boxhd h3{flex:1;min-width:12em}
+.duo{display:flex;gap:14px;align-items:flex-end}
+.duo .who{display:grid;justify-items:center;gap:2px;font-size:.78rem;font-weight:800;line-height:1.15;text-align:center}
+.duo .who .zh{display:block;font-size:.95em}
+.duo .who.pro{color:var(--aff)}.duo .who.con{color:var(--neg)}
+.duo .talk{width:68px}
+@media (max-width:560px){
+  .hero-hd{gap:10px}
+  .guide{width:78px;margin-top:0}
+  .guide .talk{width:74px}
+  .gcap{font-size:.72rem}
+  .gcap .gl{display:none}.gcap .gs{display:inline}
+  .hwbox.has-talk{padding-right:62px}
+  .hwbox .talk{width:46px;right:8px}
+  .duo .talk{width:58px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
+    <div class="hero-hd"><div class="hero-txt">
     <div class="eyebrow">Grade 9 Debate Mini-Course · Group C · Round 3</div>
     <h1>Six Wednesdays to Debate Day<span class="zh">六個星期三，一起走到辯論日</span></h1>
     <p class="lede">Your team builds one case together. Everyone owns <strong>two reasons</strong> and gives <strong>one speech</strong>. On <strong>Wednesday 1/13</strong> every team debates on Debate Day.<span class="zh blk">全隊一起準備。每個人負責兩個理由、發表一篇演講。1/13（三）是辯論日，每一隊都會上場辯論。</span></p>
+    </div><div class="guide" data-cast="hoot|happy|guide|bob"><span class="gcap"><span class="gl">Tap me for tips</span><span class="gs">Tap me!</span><span class="zh">點我看提示</span></span></div></div>
     <nav class="strip" aria-label="Session dates">
       <a class="day" href="#s1" style="--c:var(--s1)" data-date="2026-11-25"><span class="w">Wed · P7</span><span class="d">11/25</span><span class="t">Start strong<span class="zh">打好基礎</span></span></a>
       <a class="day off" href="#off1"><span class="w">No class</span><span class="d">12/2</span><span class="t">Midterm<span class="zh"><span class="nw">期中考，</span><span class="nw">不上課</span></span></span></a>
@@ -299,13 +330,13 @@ footer{margin-top:34px;color:var(--muted);font-size:.85rem}
             <li><span>Start your speech draft on the Team Board<span class="zh">在 Team Board 開始寫講稿草稿</span></span><span class="pg"></span></li>
           </ol>
         </div>
-        <div class="hwbox">
+        <div class="hwbox has-talk" data-cast="hoot|smile|hw1|">
           <span class="label" style="margin:0;color:var(--hw)">Homework 1 · My Reasons · in class<span class="zh">作業 1：我的理由（課堂上完成）</span></span>
           <span class="due">Write it in class · finish by 11:59 PM on Wed 12/16 · on the Team Board<span class="zh">課堂上寫，12/16（三）晚上 11:59 前完成，交在 Team Board</span></span>
           <p>For each of <b>your</b> reasons: a signpost (1–2 words), the reason (one sentence), and 2 supports of different types.</p>
           <p class="zh">針對你負責的每個理由：寫出路標（1–2 個字）、理由（一句話）、兩個不同類型的支持證據。</p>
         </div>
-        <div class="hwbox">
+        <div class="hwbox has-talk" data-cast="hoot|smile|hw2|">
           <span class="label" style="margin:0;color:var(--hw)">Homework 2 · Speech draft<span class="zh">作業 2：講稿草稿</span></span>
           <span class="due">Due Sunday 12/27, 11:59 PM · on the Team Board<span class="zh">12/27（日）晚上 11:59 前，交在 Team Board</span></span>
           <p>Write the full speech for your role. Read it all aloud with the Team Board timer; your time saves itself. You can’t submit until you do.</p>
@@ -344,7 +375,7 @@ footer{margin-top:34px;color:var(--muted);font-size:.85rem}
             <li><span>All debates at once, face to face, with peer scoring<span class="zh">所有辯論同時進行，同學互相評分</span></span><span class="pg">pp. 45–46</span></li>
           </ol>
         </div>
-        <div class="hwbox">
+        <div class="hwbox has-talk" data-cast="hoot|smile|hw3|">
           <span class="label" style="margin:0;color:var(--hw)">Homework 3 · Final speech<span class="zh">作業 3：最終講稿</span></span>
           <span class="due">Due Sunday 1/3, 11:59 PM · on the Team Board<span class="zh">1/3（日）晚上 11:59 前，交在 Team Board</span></span>
           <p>Post your final speech and read it all aloud with the Team Board timer; your time saves itself. Practice it aloud three times at home.</p>
@@ -399,7 +430,8 @@ footer{margin-top:34px;color:var(--muted);font-size:.85rem}
   <div class="sec-title"><h2>Debate Day rules</h2><span class="zh">辯論日規則</span></div>
   <div class="ref">
     <section class="box wide">
-      <h3>Speaking order and time limits<span class="zh">發言順序與時間</span></h3>
+      <div class="boxhd"><h3>Speaking order and time limits<span class="zh">發言順序與時間</span></h3>
+        <div class="duo"><span class="who pro" data-cast="pro|smile|pro|bob">Affirmative<span class="zh">正方</span></span><span class="who con" data-cast="con|smile|con|bob">Negative<span class="zh">反方</span></span></div></div>
       <div class="order" role="list">
         <div class="sp a" role="listitem"><b>1</b><small>Aff 1st<span>正方一辯</span></small><em>2:30</em></div>
         <div class="sp n" role="listitem"><b>2</b><small>Neg 1st<span>反方一辯</span></small><em>2:30</em></div>
@@ -470,6 +502,335 @@ footer{margin-top:34px;color:var(--muted);font-size:.85rem}
   <footer>Debate Now (Byron Roberts, Kanga Publishing) · page numbers refer to the student book · 頁碼指課本頁數。</footer>
 </div>
 
+<script>
+/* Debate cast — original characters drawn in code (no images).
+   Hoot: owl coach (gold). Pro: Formosan black bear, Affirmative (green). Con: leopard cat, Negative (coral).
+   CAST.svg(who, mood, opts) -> SVG string. who: 'hoot'|'pro'|'con'. mood: 'smile'|'happy'|'think'|'wow'|'oops'. */
+var CAST = (function () {
+  var INK = '#1D2B47', CREAM = '#FFFDF8';
+  function eyes(cx1, cx2, cy, r, mood, lid) {
+    var s = '';
+    if (mood === 'happy') {
+      s += '<path d="M' + (cx1 - r) + ' ' + (cy + 1) + ' Q' + cx1 + ' ' + (cy - r - 1) + ' ' + (cx1 + r) + ' ' + (cy + 1) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+      s += '<path d="M' + (cx2 - r) + ' ' + (cy + 1) + ' Q' + cx2 + ' ' + (cy - r - 1) + ' ' + (cx2 + r) + ' ' + (cy + 1) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+      return s;
+    }
+    var pr = mood === 'wow' ? r * 0.62 : r * 0.5, dx = mood === 'think' ? r * 0.35 : 0, dy = mood === 'think' ? -r * 0.35 : 0;
+    s += '<g class="cx-eyes">';
+    [cx1, cx2].forEach(function (cx) {
+      if (lid) s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="1.6"/>';
+      s += '<circle cx="' + (cx + dx) + '" cy="' + (cy + dy) + '" r="' + pr + '" fill="' + INK + '"/>';
+      s += '<circle cx="' + (cx + dx + pr * 0.35) + '" cy="' + (cy + dy - pr * 0.4) + '" r="' + (pr * 0.32) + '" fill="#fff"/>';
+    });
+    s += '</g>';
+    if (mood === 'oops') s += '<path d="M' + (cx1 - r) + ' ' + (cy - r - 3) + ' l' + (r * 1.6) + ' 3 M' + (cx2 + r) + ' ' + (cy - r - 3) + ' l' + (-r * 1.6) + ' 3" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>';
+    if (mood === 'think') s += '<path d="M' + (cx2 - r) + ' ' + (cy - r - 5) + ' q' + r + ' -4 ' + (r * 2) + ' 0" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>';
+    return s;
+  }
+  function mouth(cx, cy, w, mood, color) {
+    color = color || INK;
+    if (mood === 'happy') return '<path d="M' + (cx - w) + ' ' + cy + ' Q' + cx + ' ' + (cy + w * 1.3) + ' ' + (cx + w) + ' ' + cy + ' Z" fill="#C2412D" stroke="' + color + '" stroke-width="2" stroke-linejoin="round"/>';
+    if (mood === 'wow') return '<ellipse cx="' + cx + '" cy="' + (cy + 2) + '" rx="' + (w * 0.45) + '" ry="' + (w * 0.6) + '" fill="' + INK + '"/>';
+    if (mood === 'oops') return '<path d="M' + (cx - w * 0.8) + ' ' + (cy + 4) + ' q' + (w * 0.4) + ' -4 ' + (w * 0.8) + ' 0 t' + (w * 0.8) + ' 0" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/>';
+    if (mood === 'think') return '<path d="M' + (cx - w * 0.6) + ' ' + (cy + 3) + ' L' + (cx + w * 0.6) + ' ' + (cy + 1) + '" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/>';
+    return '<path d="M' + (cx - w * 0.8) + ' ' + cy + ' Q' + cx + ' ' + (cy + w * 0.9) + ' ' + (cx + w * 0.8) + ' ' + cy + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+  function hoot(mood) {
+    var s = '';
+    s += '<path d="M28 44 L22 18 L42 34 Z" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path d="M92 44 L98 18 L78 34 Z" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="78" rx="40" ry="46" fill="#C98F2E" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<ellipse cx="60" cy="96" rx="25" ry="26" fill="#FBF0D2"/>';
+    s += '<path d="M48 90 q4 4 8 0 M58 98 q4 4 8 0 M50 106 q4 4 8 0 M62 112 q3 3 6 0" fill="none" stroke="#D9B26A" stroke-width="2" stroke-linecap="round"/>';
+    var wing = mood === 'happy' || mood === 'wow' ? 'M22 70 q-14 -14 -8 -30 q10 14 16 22 Z' : 'M22 70 q-8 20 6 40 q4 -20 2 -38 Z';
+    var wing2 = mood === 'happy' || mood === 'wow' ? 'M98 70 q14 -14 8 -30 q-10 14 -16 22 Z' : 'M98 70 q8 20 -6 40 q-4 -20 -2 -38 Z';
+    s += '<path class="cx-wing" d="' + wing + '" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path class="cx-wing" d="' + wing2 + '" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<circle cx="45" cy="58" r="16" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2.2"/>';
+    s += '<circle cx="75" cy="58" r="16" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2.2"/>';
+    s += '<path d="M61 58 h-1" stroke="' + INK + '" stroke-width="3"/>';
+    s += eyes(45, 75, 58, 7, mood, false);
+    s += '<path d="M54 70 L60 80 L66 70 Z" fill="#E0A82E" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    if (mood === 'wow') s += '<ellipse cx="60" cy="84" rx="3" ry="3.4" fill="' + INK + '"/>';
+    s += '<path d="M44 124 l-4 6 M48 124 l0 7 M52 124 l4 6 M68 124 l-4 6 M72 124 l0 7 M76 124 l4 6" stroke="#E0A82E" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M42 26 Q60 12 78 26 L76 32 Q60 22 44 32 Z" fill="' + INK + '"/><rect x="56" y="10" width="8" height="8" rx="2" fill="#F2C14E" stroke="' + INK + '" stroke-width="1.5"/>';
+    return s;
+  }
+  function pro(mood) {
+    var s = '';
+    s += '<circle cx="30" cy="30" r="13" fill="#25324D" stroke="' + INK + '" stroke-width="2.2"/><circle cx="30" cy="30" r="6" fill="#4A5874"/>';
+    s += '<circle cx="90" cy="30" r="13" fill="#25324D" stroke="' + INK + '" stroke-width="2.2"/><circle cx="90" cy="30" r="6" fill="#4A5874"/>';
+    s += '<ellipse cx="60" cy="102" rx="38" ry="30" fill="#25324D" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<path d="M38 86 L60 108 L82 86 L74 86 L60 99 L46 86 Z" fill="#FBF0D2" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>';
+    var arm = mood === 'happy' || mood === 'wow' ? 'M26 96 q-16 -18 -10 -32 q10 4 16 22' : 'M26 92 q-10 16 0 30 q8 -6 8 -20';
+    var arm2 = mood === 'happy' || mood === 'wow' ? 'M94 96 q16 -18 10 -32 q-10 4 -16 22' : 'M94 92 q10 16 0 30 q-8 -6 -8 -20';
+    s += '<path class="cx-wing" d="' + arm + '" fill="#25324D" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path class="cx-wing" d="' + arm2 + '" fill="#25324D" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<circle cx="60" cy="54" r="34" fill="#25324D" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<path d="M30 80 Q60 96 90 80 L92 88 Q60 104 28 88 Z" fill="#17784E" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += '<path d="M78 90 l10 16 l-10 -2 Z" fill="#17784E" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="66" rx="16" ry="12" fill="#D9B98A" stroke="' + INK + '" stroke-width="1.8"/>';
+    s += '<ellipse cx="60" cy="60" rx="6" ry="4.4" fill="' + INK + '"/>';
+    s += eyes(47, 73, 48, 6.5, mood, true);
+    s += mouth(60, 70, 6, mood);
+    return s;
+  }
+  function con(mood) {
+    var s = '';
+    s += '<path d="M30 42 L26 12 L50 30 Z" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/><circle cx="33" cy="27" r="3.2" fill="#FFFDF8"/>';
+    s += '<path d="M90 42 L94 12 L70 30 Z" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/><circle cx="87" cy="27" r="3.2" fill="#FFFDF8"/>';
+    s += '<path class="cx-tail" d="M92 118 q26 -2 22 -30 q-2 -8 -8 -6 q2 22 -16 26" fill="#D9A35B" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path d="M108 92 l6 -2 M110 100 l5 0" stroke="#7A4E1E" stroke-width="3" stroke-linecap="round"/>';
+    s += '<ellipse cx="60" cy="104" rx="32" ry="26" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<ellipse cx="60" cy="108" rx="18" ry="18" fill="#FBF0D2"/>';
+    s += '<circle cx="40" cy="100" r="3.4" fill="#7A4E1E"/><circle cx="82" cy="98" r="3.4" fill="#7A4E1E"/><circle cx="44" cy="116" r="3" fill="#7A4E1E"/><circle cx="78" cy="114" r="3" fill="#7A4E1E"/>';
+    var arm = mood === 'happy' || mood === 'wow' ? 'M32 98 q-14 -16 -8 -30 q10 4 14 20' : 'M32 96 q-8 14 0 26 q6 -6 6 -18';
+    var arm2 = mood === 'happy' || mood === 'wow' ? 'M88 98 q14 -16 8 -30 q-10 4 -14 20' : 'M88 96 q8 14 0 26 q-6 -6 -6 -18';
+    s += '<path class="cx-wing" d="' + arm + '" fill="#D9A35B" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path class="cx-wing" d="' + arm2 + '" fill="#D9A35B" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="56" rx="34" ry="30" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<path d="M52 30 q-2 8 0 16 M60 28 v18 M68 30 q2 8 0 16" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round"/>';
+    s += '<path d="M50 31 q-3 8 -1 15 M70 31 q3 8 1 15" fill="none" stroke="#7A4E1E" stroke-width="1.6" stroke-linecap="round"/>';
+    s += '<path d="M32 80 Q60 94 88 80 L90 88 Q60 102 30 88 Z" fill="#C2412D" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="68" rx="13" ry="9" fill="#FFFDF8" stroke="' + INK + '" stroke-width="1.4"/>';
+    s += '<path d="M56 63 L64 63 L60 68 Z" fill="#E58A7A" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>';
+    s += '<path d="M44 66 l-14 -3 M44 70 l-14 2 M76 66 l14 -3 M76 70 l14 2" stroke="' + INK + '" stroke-width="1.3" stroke-linecap="round"/>';
+    s += eyes(48, 72, 52, 6.5, mood, true);
+    s += mouth(60, 72, 5, mood);
+    return s;
+  }
+  var NAMES = { hoot: ['Coach Hoot', '貓頭鷹教練'], pro: ['Pro the Bear', '正方小熊'], con: ['Con the Cat', '反方石虎'] };
+  function svg(who, mood, opts) {
+    opts = opts || {};
+    mood = mood || 'smile';
+    var body = who === 'pro' ? pro(mood) : who === 'con' ? con(mood) : hoot(mood);
+    var label = NAMES[who] ? NAMES[who][0] + ' · ' + NAMES[who][1] : '';
+    return '<svg class="cx cx-' + who + ' cx-' + mood + (opts.cls ? ' ' + opts.cls : '') + '" viewBox="0 0 120 135" role="img" aria-label="' + label + '"' +
+      (opts.size ? ' width="' + opts.size + '" height="' + Math.round(opts.size * 135 / 120) + '"' : '') + '><g class="cx-body">' + body + '</g></svg>';
+  }
+  var CSS = '.cx{display:block;overflow:visible}.cx .cx-body{transform-origin:60px 130px}' +
+    '.cx.bob .cx-body{animation:cxBob 3.2s ease-in-out infinite}.cx.cheer .cx-body{animation:cxCheer .7s ease-out 2}' +
+    '.cx.shake .cx-body{animation:cxShake .5s ease-in-out 1}.cx .cx-eyes{transform-box:fill-box;transform-origin:center;animation:cxBlink 5s infinite}' +
+    '.cx-con .cx-tail{transform-box:fill-box;transform-origin:0% 100%;animation:cxTail 2.6s ease-in-out infinite}' +
+    '@keyframes cxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}' +
+    '@keyframes cxCheer{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.04)}70%{transform:translateY(0) scale(.98,1.02)}100%{transform:translateY(0)}}' +
+    '@keyframes cxShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}' +
+    '@keyframes cxBlink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}' +
+    '@keyframes cxTail{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}' +
+    '@media (prefers-reduced-motion:reduce){.cx .cx-body,.cx .cx-eyes,.cx-con .cx-tail{animation:none!important}}';
+  return { svg: svg, CSS: CSS, NAMES: NAMES };
+})();
+if (typeof module !== 'undefined') module.exports = CAST;
+
+/* Tap-to-talk for the debate cast. Needs cast.js (CAST) first.
+   Markup: <button type="button" class="talk" data-who="hoot|pro|con" data-talk="KEY" aria-label="Coach Hoot: tap for a tip">SVG</button>
+   Page code: CASTTALK.setTips(function (key, btn) { return [[en, zh], ...]; })   // computed at tap time, so tips can follow the page's state
+   Each tap shows the next tip for that key. The bubble closes on a tap elsewhere, Esc, ×, scroll or resize. */
+var CASTTALK = (function () {
+  var COLORS = { hoot: '#8A5A00', pro: '#17784E', con: '#C2412D' };
+  var tipsFn = function () { return []; };
+  var idx = {}, curBtn = null, box = null, large = false, onShow = null;
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function bubble() {
+    if (box && box.parentNode) return box;
+    box = document.createElement('div');
+    box.id = 'talkBubble'; box.className = 'talkb'; box.hidden = true;
+    box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite');
+    document.body.appendChild(box);
+    return box;
+  }
+  function hide() {
+    if (box) box.hidden = true;
+    if (curBtn) curBtn.setAttribute('aria-expanded', 'false');
+    curBtn = null;
+  }
+  function place(btn) {
+    var b = bubble(), r = btn.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    b.style.left = '0px'; b.style.top = '0px'; b.className = 'talkb' + (large ? ' lg' : '');
+    var w = b.offsetWidth, h = b.offsetHeight;
+    var left = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2));
+    var above = r.top - h - 14 >= 8, below = r.bottom + h + 14 <= vh - 8;
+    var top = above ? r.top - h - 12 : below ? r.bottom + 12 : Math.max(8, Math.min(vh - h - 8, r.top + r.height / 2 - h / 2));
+    b.style.left = Math.round(left) + 'px'; b.style.top = Math.round(top) + 'px';
+    b.classList.add(above ? 'up' : below ? 'down' : 'mid');
+    var ax = Math.max(18, Math.min(w - 18, r.left + r.width / 2 - left));
+    b.style.setProperty('--ax', Math.round(ax) + 'px');
+  }
+  function show(btn, step) {
+    var key = btn.getAttribute('data-talk') || '', who = btn.getAttribute('data-who') || 'hoot';
+    var tips = [];
+    try { tips = (tipsFn(key, btn) || []).filter(function (t) { return t && t[0]; }); } catch (e) { tips = []; }
+    if (!tips.length) return;
+    var i = idx[key] === undefined ? 0 : (idx[key] + (step === 0 ? 0 : 1)) % tips.length;
+    idx[key] = i;
+    var t = tips[i], nm = (window.CAST && CAST.NAMES[who]) || ['', ''];
+    var b = bubble();
+    var refocus = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('tb-next');
+    b.innerHTML = '<div class="tb-hd"><span class="tb-nm" style="color:' + (COLORS[who] || COLORS.hoot) + '">' + esc(nm[0]) + ' <span class="tb-zh">' + esc(nm[1]) + '</span></span>' +
+      '<button type="button" class="tb-x" aria-label="Close · 關閉">×</button></div>' +
+      '<p class="tb-en">' + esc(t[0]) + '</p>' + (t[1] ? '<p class="tb-zh2">' + esc(t[1]) + '</p>' : '') +
+      (tips.length > 1 ? '<div class="tb-ft"><span class="tb-n">' + (i + 1) + ' / ' + tips.length + '</span><button type="button" class="tb-next">Next tip ›<span class="tb-zh"> 下一個</span></button></div>' : '');
+    b.hidden = false;
+    if (curBtn && curBtn !== btn) curBtn.setAttribute('aria-expanded', 'false');
+    curBtn = btn; btn.setAttribute('aria-expanded', 'true');
+    btn.classList.add('talked');
+    btn.classList.remove('talk-hop'); void btn.offsetWidth; btn.classList.add('talk-hop');
+    place(btn);
+    if (refocus) { var nb = b.querySelector('.tb-next'); if (nb) nb.focus(); }
+    if (onShow) { try { onShow(key, btn, i); } catch (e) {} }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var nx = t.closest && t.closest('#talkBubble .tb-next');
+    if (nx) { e.stopPropagation(); if (curBtn) show(curBtn); return; }
+    var x = t.closest && t.closest('#talkBubble .tb-x');
+    if (x) { e.stopPropagation(); hide(); return; }
+    if (t.closest && t.closest('#talkBubble')) return;
+    var btn = t.closest && t.closest('.talk');
+    if (btn) { e.preventDefault(); e.stopPropagation(); if (btn === curBtn && box && !box.hidden) show(btn); else show(btn, idx[btn.getAttribute('data-talk') || ''] === undefined ? 0 : 1); return; }
+    hide();
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && !box.hidden) hide(); }, true);
+  window.addEventListener('resize', hide);
+  window.addEventListener('scroll', function () { if (curBtn && box && !box.hidden) place(curBtn); }, { passive: true, capture: true });
+  var CSS =
+    '.talk{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;position:relative;display:inline-block;line-height:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:16px}' +
+    '.talk:focus-visible{outline:3px solid #2563C9;outline-offset:3px}' +
+    '.talk .cx{pointer-events:none}' +
+    '.talk::after{content:"💬";position:absolute;top:-4px;right:-6px;font-size:15px;line-height:1;background:#FFFDF8;border:2px solid #E0A82E;border-radius:99px;padding:3px 4px;animation:talkPing 2.4s ease-in-out infinite}' +
+    '.talk.talked::after{display:none}' +
+    '.talk-hop{animation:talkHop .45s ease-out}' +
+    '@keyframes talkHop{0%{transform:translateY(0)}35%{transform:translateY(-8px) scale(1.04)}100%{transform:translateY(0)}}' +
+    '@keyframes talkPing{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}' +
+    '.talkb{position:fixed;z-index:9000;width:min(340px,calc(100vw - 16px));background:#FFFDF8;color:#1D2B47;border:2px solid #E0A82E;border-radius:16px;padding:10px 14px 12px;box-shadow:0 12px 32px rgba(29,43,71,.25);font-family:"Nunito","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.4;text-align:left}' +
+    '.talkb.lg{width:min(480px,calc(100vw - 16px));font-size:1.25em}' +
+    '.talkb[hidden]{display:none}' +
+    '.talkb::before{content:"";position:absolute;left:calc(var(--ax,50%) - 9px);width:14px;height:14px;background:#FFFDF8;border:2px solid #E0A82E;transform:rotate(45deg)}' +
+    '.talkb.up::before{bottom:-9px;border-top:0;border-left:0}.talkb.down::before{top:-9px;border-bottom:0;border-right:0}.talkb.mid::before{display:none}' +
+    '.talkb .tb-hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}' +
+    '.talkb .tb-nm{font-family:"Baloo 2","Noto Sans TC",system-ui,sans-serif;font-weight:800;font-size:.82em;letter-spacing:.08em;text-transform:uppercase;flex:1}' +
+    '.talkb .tb-zh{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;letter-spacing:0;text-transform:none;font-weight:700}' +
+    '.talkb .tb-x{appearance:none;border:0;background:#F3EEE3;color:#1D2B47;width:40px;height:40px;border-radius:99px;font-size:22px;line-height:1;cursor:pointer;flex:none}' +
+    '.talkb p{margin:0}.talkb .tb-en{font-weight:700;font-size:1em}' +
+    '.talkb .tb-zh2{margin-top:3px;color:#5B667C;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:.86em;font-weight:500}' +
+    '.talkb .tb-ft{display:flex;align-items:center;gap:8px;margin-top:8px}' +
+    '.talkb .tb-n{color:#646E84;font-size:.82em;font-weight:700;flex:1}' +
+    '.talkb .tb-next{appearance:none;border:2px solid #E0A82E;background:#FBF0D2;color:#1D2B47;border-radius:99px;padding:6px 14px;min-height:40px;font:inherit;font-weight:800;font-size:.86em;cursor:pointer}' +
+    '@media (prefers-reduced-motion:reduce){.talk::after,.talk-hop{animation:none}}';
+  return {
+    setTips: function (fn) { tipsFn = fn; },
+    onShow: function (fn) { onShow = fn; },
+    large: function (on) { large = !!on; },
+    show: show, hide: hide, CSS: CSS,
+    button: function (who, mood, key, opts) {
+      opts = opts || {};
+      var nm = (window.CAST && CAST.NAMES[who]) || ['', ''];
+      return '<button type="button" class="talk' + (opts.cls ? ' ' + opts.cls : '') + '" data-who="' + esc(who) + '" data-talk="' + esc(key) + '" aria-expanded="false" aria-label="' + esc(nm[0] + ': tap for a tip · ' + nm[1] + '：點我看提示') + '">' +
+        CAST.svg(who, mood, { cls: opts.anim || '' }) + '</button>';
+    }
+  };
+})();
+
+/* Tips for the characters. Times are Taipei time (UTC+8) on any device. */
+(function () {
+  var st = document.createElement('style'); st.textContent = CAST.CSS + CASTTALK.CSS; document.head.appendChild(st);
+  // put a tappable character into every [data-cast="who|mood|key|anim"] holder
+  var holders = document.querySelectorAll('[data-cast]');
+  for (var i = 0; i < holders.length; i++) {
+    var p = holders[i].getAttribute('data-cast').split('|');
+    holders[i].insertAdjacentHTML('afterbegin', CASTTALK.button(p[0], p[1], p[2], { anim: p[3] || '' }));
+  }
+  var SESS = [
+    { d: '2026-11-25', en: 'Session 1', zh: '第一堂', per: ['Period 7', '第 7 節'], what: ['Teams and the Team Board.', '組隊和認識 Team Board。'] },
+    { d: '2026-12-09', en: 'Session 2', zh: '第二堂', per: ['Period 7', '第 7 節'], what: ['Resolutions and strong reasons.', '辯題與有力的理由。'] },
+    { d: '2026-12-16', en: 'Session 3', zh: '第三堂', per: ['Periods 5–7', '第 5–7 節'], what: ['Supports and signposts, Homework 1 in class, and how a speech works.', '證據與路標、課堂上完成作業 1、講稿怎麼寫。'] },
+    { d: '2026-12-30', en: 'Session 4', zh: '第四堂', per: ['Periods 5–7', '第 5–7 節'], what: ['Make your speech better, rehearse with your team, and practice debates.', '修改講稿、隊伍排練、模擬辯論。'] },
+    { d: '2027-01-06', en: 'Session 5', zh: '第五堂', per: ['Period 7', '第 7 節'], what: ['Dress rehearsal and the Debate Day checklist.', '彩排和辯論日檢查清單。'] },
+    { d: '2027-01-13', en: 'Debate Day', zh: '辯論日', per: ['Periods 5–7', '第 5–7 節'], what: ['Every team debates!', '每一隊都上場辯論！'], final: true }
+  ];
+  var OFF = { '2026-12-02': ['midterm exams', '期中考'], '2026-12-23': ['field trip', '校外教學'] };
+  var HW = [
+    { due: '2026-12-16T23:59:00+08:00', en: 'Homework 1 · My Reasons', zh: '作業 1：我的理由', where: ['Team Board → My Reasons', 'Team Board →「My Reasons 我的理由」'] },
+    { due: '2026-12-27T23:59:00+08:00', en: 'Homework 2 · Speech draft', zh: '作業 2：講稿草稿', where: ['Team Board → My Speech → Draft', 'Team Board →「My Speech 我的講稿」→ 草稿'] },
+    { due: '2027-01-03T23:59:00+08:00', en: 'Homework 3 · Final speech', zh: '作業 3：最終講稿', where: ['Team Board → My Speech → Final', 'Team Board →「My Speech 我的講稿」→ 最終'] }
+  ];
+  var DOW = [['Sun', '日'], ['Mon', '一'], ['Tue', '二'], ['Wed', '三'], ['Thu', '四'], ['Fri', '五'], ['Sat', '六']];
+  function tpDate(ms) { var t = new Date(ms + 8 * 3600000); return t.toISOString().slice(0, 10); }   // calendar day in Taipei
+  function md(iso) { var p = iso.split('-'); return (+p[1]) + '/' + (+p[2]); }
+  function dow(iso) { return DOW[new Date(iso + 'T12:00:00Z').getUTCDay()]; }
+  function daysBetween(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
+  function when(today, iso) {
+    var n = daysBetween(today, iso);
+    return n === 0 ? ['today', '今天'] : n === 1 ? ['tomorrow', '明天'] : ['in ' + n + ' days', n + ' 天後'];
+  }
+  function guideTips() {
+    var now = Date.now(), today = tpDate(now), tips = [];
+    var cur = null, next = null;
+    for (var i = 0; i < SESS.length; i++) { if (SESS[i].d === today) cur = SESS[i]; if (!next && SESS[i].d > today) next = SESS[i]; }
+    if (cur) {
+      tips.push(['Today: ' + cur.en + ' (' + cur.per[0] + '). ' + cur.what[0], '今天：' + cur.zh + '（' + cur.per[1] + '）。' + cur.what[1]]);
+    } else if (next) {
+      var w = when(today, next.d), dw = dow(next.d);
+      var pre = OFF[today] ? ['No class today (' + OFF[today][0] + '). ', '今天不上課（' + OFF[today][1] + '）。'] : ['', ''];
+      tips.push([pre[0] + 'Next: ' + next.en + ', ' + dw[0] + ' ' + md(next.d) + ' (' + next.per[0] + '), ' + w[0] + '. ' + next.what[0],
+        pre[1] + '下一堂：' + next.zh + '，' + md(next.d) + '（' + dw[1] + '）' + next.per[1] + '，' + w[1] + '。' + next.what[1]]);
+    } else {
+      tips.push(['Debate Day is done. Great work, everyone!', '辯論日結束了，大家都做得很好！']);
+    }
+    var hw = null;
+    for (var j = 0; j < HW.length; j++) if (Date.parse(HW[j].due) > now) { hw = HW[j]; break; }
+    if (hw) {
+      var dd = tpDate(Date.parse(hw.due)), hw_w = when(today, dd), hdw = dow(dd);
+      var tonight = hw_w[0] === 'today';
+      tips.push(['Next homework: ' + hw.en + ', due ' + (tonight ? 'tonight' : hdw[0] + ' ' + md(dd)) + ' at 11:59 PM. Do it on the ' + hw.where[0] + '.',
+        '下一個作業：' + hw.zh + '，' + (tonight ? '今天晚上' : md(dd) + '（' + hdw[1] + '）晚上') + ' 11:59 前完成，交在 ' + hw.where[1] + '。']);
+    } else {
+      tips.push(['No more homework. Practice your speech aloud with your cue cards!', '沒有作業了。拿著提示卡大聲練習講稿！']);
+    }
+    var dayOf = cur || next;
+    if (dayOf && dayOf.final) tips.push(['Bring on Debate Day: your cue cards, your Debate Now book and a pen.', '辯論日請帶：提示卡、課本和一支筆。']);
+    else tips.push(['In class you use an iPad from the cart. Put it back in its numbered slot when class ends.', '上課時從平板車拿一台 iPad，下課時放回對應的編號位置。']);
+    tips.push(['I help on the Team Board too. Tap me there for tips on your reasons and your speech.', '我在 Team Board 上也會幫你。在那裡點我，可以看寫理由和講稿的提示。']);
+    tips.push(['The Team Board shows someone else\'s account? Open it in a Safari Private tab and sign in with yours.', 'Team Board 出現別人的帳號？在 Safari 的「私密」分頁打開，再用你的帳號登入。']);
+    return tips;
+  }
+  var TIPS = {
+    pro: [
+      ['The Affirmative gives speeches 1, 3, 5 and 8, so it speaks first and last. Open strong and finish strong!', '正方講第 1、3、5、8 篇，第一個發言，也最後一個發言。開場要有力，結尾也要有力！'],
+      ['Your job: show the judges why the change is a good idea.', '你的任務：讓評審知道這個改變為什麼是好主意。'],
+      ['1st and Final speakers have 2:30. 2nd and 3rd speakers have 2:00.', '一辯和結辯有 2 分 30 秒，二辯和三辯有 2 分鐘。'],
+      ['Practice with the Team Board timer. Its bell rings once at 30 seconds left and twice at time up.', '用 Team Board 的計時器練習：剩 30 秒響一聲，時間到響兩聲。'],
+      ['On Debate Day, watch the cards: yellow means 30 seconds left, and red means finish your sentence.', '辯論日看計時牌：黃牌是剩 30 秒，紅牌就說完這句話。']
+    ],
+    con: [
+      ['The Negative gives speeches 2, 4, 6 and 7. Your Final speaker goes just before the Affirmative Final.', '反方講第 2、4、6、7 篇。你們的結辯在正方結辯之前。'],
+      ['Your job: show why the change is a bad idea or not needed.', '你的任務：說明這個改變為什麼不好，或為什麼不需要。'],
+      ['Listen carefully while the Affirmative speaks, and take notes.', '正方發言時要專心聽、做筆記。'],
+      ['Is your team of 3 facing a team of 4? Then one of you gives two speeches. Decide who early.', '你們是三人隊、對手是四人隊嗎？那就由你們其中一人講兩次。早點決定是誰。'],
+      ['Speak loud and clear, and look at the judges.', '大聲清楚地說，眼睛看著評審。']
+    ],
+    hw1: [
+      ['A strong reason is logical, specific and convincing.', '有力的理由要合乎邏輯、具體清楚、能說服大多數人。'],
+      ['Keep your signpost short: 1–2 words, like “cost” or “health”.', '路標要短：1–2 個字，例如「cost」或「health」。'],
+      ['Use two different types of support, like a statistic and an example.', '用兩種不同類型的證據，例如一個統計數字加一個例子。'],
+      ['Stuck? On the Team Board, tap “Ask Coach Hoot” for sentence starters.', '卡住了？在 Team Board 按「請教練幫忙」看開頭句型。']
+    ],
+    hw2: [
+      ['On My Speech, tap “Start from the template”, then change it into your own words.', '在 My Speech 按「用範本開始」，再改成你自己的話。'],
+      ['Aim for about 220–275 words for 2:30, or about 175–220 words for 2:00.', '2 分 30 秒大約 220–275 個字；2 分鐘大約 175–220 個字。'],
+      ['Your argument must be different from every teammate\'s.', '你的論點一定要和每位隊友不同。'],
+      ['Read your whole speech aloud with the timer. Your time saves itself.', '用計時器把整篇講稿大聲讀完，時間會自動儲存。']
+    ],
+    hw3: [
+      ['Read your teacher\'s feedback first, and fix every orange “Fix this” note.', '先看老師的回饋，把每個橘色「請修改」都改好。'],
+      ['Practice aloud three times at home. Stand up and look up from your paper.', '在家大聲練習三次。站起來，眼睛離開稿子。'],
+      ['Make cue cards with key words only, not full sentences.', '提示卡只寫關鍵字，不寫完整句子。'],
+      ['Time yourself. The bell rings once at 30 seconds left and twice at time up.', '幫自己計時：剩 30 秒響一聲，時間到響兩聲。']
+    ]
+  };
+  CASTTALK.setTips(function (key) { return key === 'guide' ? guideTips() : (TIPS[key] || []); });
+})();
+</script>
 <script>
 (function(){
   try{
