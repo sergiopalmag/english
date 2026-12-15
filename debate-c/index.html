@@ -646,11 +646,307 @@ img.zoomable{cursor:zoom-in}
   .flipc .fix{font-size:1.05em}
 }
 
+/* ===== 12/15: cast, games, toolbox ===== */
+.cxw{display:block;flex:none;line-height:0}
+.cxw svg{width:100%;height:auto;display:block}
+/* title slides: the three characters in cream rings */
+.cxstage{position:absolute;top:15%;right:3.6%;display:flex;align-items:flex-end;pointer-events:none;z-index:1}
+.cxring{display:block;width:7.2em;height:7.2em;border-radius:50%;background:#FFFDF8;border:.3em solid var(--c);overflow:hidden;padding:.75em .7em 0;box-shadow:0 .5em 1.4em rgba(0,0,0,.25)}
+.cxring.mid{width:8.4em;height:8.4em;margin:0 -.9em;position:relative;z-index:2}
+.title-slide.has-cast .t-title{max-width:62%}
+.slide.on .cxring{animation:cxIn .75s cubic-bezier(.2,.9,.3,1.3) both}
+.slide.on .cxring:nth-child(1){animation-delay:.2s}
+.slide.on .cxring:nth-child(2){animation-delay:.45s}
+.slide.on .cxring:nth-child(3){animation-delay:.7s}
+@keyframes cxIn{0%{opacity:0;transform:translateY(45%) scale(.7)}100%{opacity:1;transform:none}}
+/* guides and speech bubbles */
+.guide{display:flex;align-items:center;gap:.55em;flex:none;max-width:25em;margin-left:auto}
+.guide .cxw{width:4.4em}
+.bub{position:relative;background:var(--panel);border:2px solid color-mix(in srgb,var(--c,var(--gold-2)) 75%,var(--line));border-radius:16px;padding:.45em .8em;font-weight:800;font-size:1.15em;line-height:1.3;color:var(--ink)}
+.bub .zh{display:block;font-size:.8em;color:var(--fg-2);font-weight:700;margin-top:.1em;letter-spacing:0}
+.bub::before{content:"";position:absolute;left:-.5em;top:50%;width:.8em;height:.8em;background:inherit;border:inherit;border-top-color:transparent;border-right-color:transparent;border-radius:0 0 0 3px;transform:translateY(-50%) rotate(45deg)}
+.duo{display:flex;align-items:flex-end;gap:.7em;flex:none;margin-left:auto}
+.duo .d1{display:flex;flex-direction:column;align-items:center;gap:.15em}
+.duo .cxw{width:4.2em}
+.duo b{font-family:var(--font-display);font-size:1.05em;line-height:1;text-align:center}
+.duo b .zh{display:block;font-size:.8em;font-weight:700;margin-top:.1em}
+.duo .vs{font-family:var(--font-display);font-weight:800;color:var(--muted);font-size:1.3em;align-self:center}
+/* reaction corner */
+.gm-say{display:flex;align-items:center;gap:.5em;margin-left:auto;min-width:0}
+.gm-say .cxw{width:3.3em}
+.gm-say .bub{font-size:1.05em;padding:.35em .7em}
+.gm-say .en{display:block}
+@keyframes gmShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes gmPop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* chips (support detective, missing words) */
+.gm-chip{cursor:pointer;font:inherit;font-family:var(--font-body);font-weight:800;font-size:.98em;line-height:1.15;padding:.32em .45em;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);min-height:2.25em;transition:background .15s,border-color .15s,opacity .2s}
+.gm-chip:hover{border-color:color-mix(in srgb,var(--support) 60%,var(--line))}
+.gm-chip.no{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--panel));color:var(--coral);animation:gmShake .45s}
+.gm-chip:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+/* s1-which: support detective */
+#s1-which .sup-table{grid-template-columns:minmax(0,1fr) 18em;gap:.3em .8em}
+#s1-which .gm-say .bub{font-size:.96em}
+#s1-which .gm-say .cxw{width:2.9em}
+#s1-which .sup-table .s{padding:.34em .8em}
+.sup-table .a.det .gm-chip{font-size:.9em;min-height:1.85em;padding:.16em .35em}
+.sup-table .a.det{display:grid;grid-template-columns:1fr 1fr;gap:.28em;place-items:stretch;background:transparent;font-family:var(--font-body);font-size:1em}
+.det.on .gm-chip[data-ok]{border-color:var(--support);background:var(--support);color:#fff;opacity:1}
+.det.on .gm-chip[data-ok]::before{content:"✓ "}
+.det.on .gm-chip:not([data-ok]){opacity:.38;cursor:default}
+.det.on .gm-chip{animation:none}
+/* s3-fill: tap the missing words */
+#s3-fill .sup-table{grid-template-columns:minmax(0,1fr) 23.5em;gap:.3em .8em}
+#s3-fill .sup-table .s{padding:.33em .8em}
+.sup-table .a.fz{display:flex;flex-wrap:wrap;gap:.28em;align-items:center;justify-content:center;background:transparent;font-family:var(--font-body);font-size:1em;padding:.15em 0}
+.fz .gm-chip{flex:1 1 auto}
+.fz .ty2{display:none;font-weight:800;color:var(--fg-2);font-size:.85em}
+.fz.on .gm-chip:not([data-ok]){display:none}
+.fz.on .gm-chip[data-ok]{border-color:var(--support);background:var(--support);color:#fff;flex:none;cursor:default;animation:none}
+.fz.on .gm-chip[data-ok]::before{content:"✓ "}
+.fz.on .ty2{display:inline}
+.fz-blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--line);color:var(--muted);text-align:center;transition:color .2s}
+.fz-blank.filled{border-bottom-color:var(--sign);color:var(--sign);font-weight:800;padding:0 .2em}
+/* s1-sign: signpost match */
+.spm button{font:inherit;color:inherit;margin:0;cursor:pointer}
+.spm .tx{text-align:left;transition:border-color .15s,background .15s}
+.spm .sp{transition:background .15s,color .15s,box-shadow .15s}
+.spm .sp.sel,.spm .tx.sel{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 75%,transparent)}
+.spm .sp.sel{background:var(--gold);color:var(--ink)}
+.spm .tx.sel{border-color:var(--gold-2)}
+.spm .sp.done{background:var(--sign);color:#fff;cursor:default;box-shadow:none}
+.spm .tx.done{border-color:var(--sign);background:color-mix(in srgb,var(--sign) 7%,var(--panel));cursor:default;box-shadow:none}
+.spm .tx.no{animation:gmShake .45s;border-color:var(--coral)}
+.spm .sp.no{animation:gmShake .45s}
+.spm .tx .got{display:inline-block;margin-left:.45em;font-family:var(--font-display);font-weight:800;font-size:.78em;letter-spacing:.06em;color:#fff;background:var(--sign);padding:.05em .6em;border-radius:99px;vertical-align:.08em}
+#s1-sign .ctrls,#s1-which .ctrls,#s3-fill .ctrls{flex-wrap:nowrap}
+/* contents: toolbox bar */
+.tocbar{grid-column:1/-1;cursor:pointer;display:flex;align-items:center;gap:.9em;text-align:left;padding:.45em 1.1em;border-radius:16px;background:radial-gradient(circle at 90% 20%,#34507F 0%,#1D2B47 70%);color:#FAF6EE;border:0;font:inherit}
+.tocbar:hover{filter:brightness(1.08)}
+.tocbar .cxw{width:2.7em;margin:-.3em 0}
+.tocbar .k{font-family:var(--font-display);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-size:.95em}
+.tocbar .t{font-family:var(--font-display);font-weight:800;font-size:1.45em;line-height:1.05}
+.tocbar .t .zh{display:inline;font-size:.62em;color:#C9D3E6;margin-left:.4em;letter-spacing:0}
+.tocbar .x{flex:1;color:#C9D3E6;font-size:1.02em;min-width:0}
+.tocbar .go{font-family:var(--font-display);font-weight:800;font-size:1.6em;color:var(--gold)}
+.toc.toc6 .tocc{padding:.6em .9em}
+.toc.toc6 .tocc .d{font-size:1.8em}
+.toc.toc6 .tocc .t{font-size:1.35em}
+/* toolbox: home */
+.cast3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}
+.castc{display:flex;align-items:center;gap:.7em;padding:.5em .9em;border-radius:18px;background:color-mix(in srgb,var(--c) 9%,var(--panel));border:2px solid color-mix(in srgb,var(--c) 40%,var(--line))}
+.castc .cxw{width:3.7em}
+.castc b{font-family:var(--font-display);font-size:1.32em;line-height:1.05;color:var(--ink);white-space:nowrap}
+.castc b .zh{display:inline;font-size:.66em;margin-left:.35em;color:var(--fg-2);letter-spacing:0}
+.castc p{margin:.15em 0 0;font-size:1.08em;line-height:1.25}
+.castc p .zh{display:block;font-size:.85em;color:var(--fg-2)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em;align-content:center}
+.tool{cursor:pointer;font:inherit;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.15em .8em;align-items:center;padding:.75em 1em;border-radius:18px;background:var(--panel);border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));color:var(--ink);transition:transform .15s,background .15s}
+.tool:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--c) 8%,var(--panel))}
+.tool .ic{grid-row:span 2;width:3.1em;height:3.1em;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--c)}
+.tool .ic svg{width:1.9em;height:1.9em}
+.tool .t{font-family:var(--font-display);font-weight:800;font-size:1.4em;line-height:1.05;color:var(--c)}
+.tool .t .zh{display:block;font-size:.62em;color:var(--fg-2);margin-top:.12em;letter-spacing:0}
+.tool .x{font-size:1.05em;line-height:1.3;color:var(--fg-2)}
+.tool .x .zh{display:block;font-size:.85em}
+/* toolbox: buzzer quiz */
+.buzz{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1em;min-height:0}
+.bq{display:flex;flex-direction:column;gap:.6em;min-width:0}
+.sets{display:flex;gap:.45em;flex-wrap:wrap}
+.sets button{cursor:pointer;font:inherit;font-weight:800;font-size:1em;padding:.35em .8em;border-radius:99px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.sets button .zh{display:inline;font-size:.82em;color:var(--fg-2);margin-left:.3em}
+.sets button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sets button.on .zh{color:#FBEADC}
+.qbox{flex:1;display:flex;flex-direction:column;gap:.55em;padding:.8em 1em;border-radius:18px;background:var(--panel);border:2px solid var(--line);min-height:0}
+.bz-qn{font-family:var(--font-display);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-size:.95em}
+.qt{font-family:var(--font-display);font-weight:800;font-size:1.6em;line-height:1.15;color:var(--ink)}
+.qz{font-family:var(--font-zh);font-weight:700;color:var(--fg-2);font-size:1.05em;margin-top:-.25em}
+.bz-opts{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin-top:auto}
+.op{cursor:pointer;font:inherit;display:flex;align-items:center;gap:.6em;text-align:left;padding:.45em .7em;border-radius:14px;border:2px solid color-mix(in srgb,var(--oc) 45%,var(--line));background:color-mix(in srgb,var(--oc) 8%,var(--panel));color:var(--ink);font-size:1.25em;font-weight:700;line-height:1.2;min-height:2.6em}
+.op .lt{flex:none;width:1.7em;height:1.7em;border-radius:10px;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;color:#fff;background:var(--oc)}
+.op.picked{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 75%,transparent)}
+.bq.show .op:not(.right){opacity:.35}
+.bq.show .op.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--panel));box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 40%,transparent)}
+.bq.show .op.right::after{content:"✓";margin-left:auto;font-family:var(--font-display);font-weight:800;color:var(--green);font-size:1.2em}
+.sb{display:flex;flex-direction:column;gap:.5em;padding:.7em .8em;border-radius:18px;background:var(--panel-2);border:2px solid var(--line);min-width:0}
+.sbh{display:flex;align-items:center;gap:.5em}
+.sbh b{font-family:var(--font-display);font-size:1.35em}
+.sbh .zh{font-size:.95em;color:var(--fg-2);font-weight:700}
+.sbh .cxw{width:2.6em;margin-left:auto}
+.sbg{display:grid;grid-template-columns:1fr 1fr;gap:.45em;flex:1;align-content:start}
+.tm{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:.3em;padding:.3em .4em;border-radius:14px;background:var(--panel);border:2px solid var(--line)}
+.tm .L{font-family:var(--font-display);font-weight:800;font-size:1.5em;width:1.5em;text-align:center;color:var(--ink)}
+.tm .pt{font-family:var(--font-display);font-weight:800;font-size:1.6em;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tm button{cursor:pointer;font:inherit;font-weight:800;font-size:1.25em;width:1.9em;height:1.9em;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);display:grid;place-items:center;padding:0}
+.tm button.pl{background:var(--green);border-color:var(--green);color:#fff}
+.tm.lead{border-color:var(--gold-2);background:var(--t-gold,#FBF0D2)}
+.tm.lead .L::after{content:"★";font-size:.5em;color:var(--yellow);vertical-align:super}
+.tm.pop{animation:gmPop .35s}
+/* toolbox: spinner */
+.spin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2em;align-items:center;min-height:0}
+.wheelbox{position:relative;justify-self:center;width:min(100%,25em);aspect-ratio:1}
+.wheel{width:100%;height:100%;display:block}
+.wheel .wg{transform-origin:200px 200px;transform-box:view-box;transition:transform 3.6s cubic-bezier(.12,.75,.15,1)}
+.wheel .seg{stroke:#FFFDF8;stroke-width:3}
+.wheel .seg.out{fill:#E4DCCB!important}
+.wheel text{font-family:var(--font-display);font-weight:800;font-size:44px;fill:#FFFDF8;text-anchor:middle;dominant-baseline:central}
+.wheel text.out{fill:#A49C8C}
+.ptr{position:absolute;left:50%;top:-.3em;width:0;height:0;border-left:1.1em solid transparent;border-right:1.1em solid transparent;border-top:1.9em solid var(--ink);transform:translateX(-50%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));z-index:2}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6em;height:6em;border-radius:50%;border:.3em solid #FFFDF8;background:var(--ink);color:var(--gold);font:inherit;font-family:var(--font-display);font-weight:800;font-size:1em;line-height:1.05;cursor:pointer;box-shadow:0 .3em 1em rgba(29,43,71,.35)}
+.hub .zh{display:block;font-size:.8em;color:#C9D3E6;letter-spacing:0}
+.spinside{display:flex;flex-direction:column;gap:.8em;min-width:0}
+.sres{display:flex;align-items:center;gap:.8em;padding:.6em .9em;border-radius:18px;background:var(--panel);border:2px solid var(--line);min-height:8.4em}
+.sres .cxw{width:5em}
+.sres .rl{font-family:var(--font-display);font-weight:800;font-size:4.2em;line-height:1;color:var(--accent);min-width:1em;text-align:center}
+.sres .rt{font-family:var(--font-display);font-weight:800;font-size:1.5em;line-height:1.15}
+.sres .rt .zh{display:block;font-size:.7em;color:var(--fg-2);letter-spacing:0}
+.sres.got{border-color:var(--accent)}
+.sres.got .rl{animation:gmPop .45s}
+.tin p{margin:0 0 .35em;font-weight:800;font-size:1.05em}
+.tin p .zh{display:inline;font-size:.85em;color:var(--fg-2);margin-left:.35em}
+.tchips{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.35em}
+.tchips button{cursor:pointer;font:inherit;font-family:var(--font-display);font-weight:800;font-size:1.3em;height:2em;border-radius:10px;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--ink)}
+.tchips button.out{border-style:dashed;border-color:var(--line);background:transparent;color:var(--muted);text-decoration:line-through}
+.optrow{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;font-weight:700;font-size:1.05em}
+.optrow label{display:flex;align-items:center;gap:.45em;cursor:pointer}
+.optrow input{width:1.3em;height:1.3em;accent-color:var(--accent)}
+.optrow .zh{font-size:.85em;color:var(--fg-2);display:block}
+/* toolbox: debate timer */
+.dt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:1em;min-height:0}
+.dlist{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(8,minmax(0,1fr));gap:.35em;min-height:0}
+.dsp{cursor:pointer;font:inherit;width:100%;height:100%;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:.5em;text-align:left;padding:.15em .7em;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;font-size:1.05em}
+.dsp b{font-family:var(--font-display);font-size:1.2em;text-align:center}
+.dsp .zh{display:inline;font-size:.82em;color:var(--fg-2);margin-left:.35em;font-weight:700}
+.dsp em{font-style:normal;font-variant-numeric:tabular-nums}
+.dsp.a b,.dsp.a em{color:var(--aff)}
+.dsp.n b,.dsp.n em{color:var(--neg)}
+.dsp.cur.a{border-color:var(--aff);background:color-mix(in srgb,var(--aff) 12%,var(--panel))}
+.dsp.cur.n{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 12%,var(--panel))}
+.dsp.done{opacity:.55}
+.dpanel{display:flex;flex-direction:column;gap:.55em;padding:.8em 1.1em;border-radius:20px;background:var(--panel);border:3px solid var(--line);min-width:0;transition:border-color .2s,background .2s}
+.dpanel.go{border-color:var(--green)}
+.dpanel.warn{border-color:var(--gold-2);background:#FBF0D2}
+.dpanel.over{border-color:var(--coral);background:#FBE6E2}
+.dpanel.ring{animation:gmPop .4s}
+.dwho{display:flex;align-items:center;gap:.8em}
+.dwho .cxw{width:4.6em}
+.dside{display:block;font-family:var(--font-display);font-weight:800;font-size:1.7em;line-height:1.05}
+.dside .zh{display:inline;font-size:.66em;margin-left:.35em;letter-spacing:0}
+.drole{display:block;font-weight:800;font-size:1.15em;color:var(--fg-2)}
+.dclock{font-family:var(--font-display);font-weight:800;font-size:6.2em;line-height:.95;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink)}
+.dpanel.go .dclock{color:var(--green)}
+.dpanel.warn .dclock{color:var(--yellow)}
+.dpanel.over .dclock{color:var(--coral)}
+.dsig{text-align:center;font-weight:800;font-size:1.3em;line-height:1.25}
+.dsig .zh{display:block;font-size:.8em;color:var(--fg-2)}
+.dpanel .ctrls{justify-content:center}
+.dpanel .ctrls .btn{font-size:1.1em;padding:.45em 1em}
+.dbell{display:flex;align-items:center;justify-content:center;gap:.7em;flex-wrap:wrap;font-weight:700;font-size:.98em;color:var(--fg-2)}
+.dbell label{display:flex;align-items:center;gap:.4em;cursor:pointer;color:var(--ink);font-weight:800}
+.dbell input{width:1.3em;height:1.3em;accent-color:var(--yellow)}
+.dbell .zh{display:inline;font-size:.88em;margin-left:.3em}
+/* toolbox: speech order puzzle */
+.ord{display:flex;flex-direction:column;gap:.9em;justify-content:safe center;min-height:0}
+.oslots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.45em}
+.osl{border-radius:14px;border:2px dashed var(--line);min-height:6.4em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;padding:.3em .2em;text-align:center}
+.osl b{font-family:var(--font-display);font-size:1.5em;line-height:1;color:var(--muted)}
+.osl .oc{font-weight:800;font-size:1.02em;line-height:1.15}
+.osl .oc .zh{display:block;font-size:.82em;color:var(--fg-2)}
+.osl em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.osl.a{border-style:solid;border-color:var(--aff);background:color-mix(in srgb,var(--aff) 11%,var(--panel))}
+.osl.n{border-style:solid;border-color:var(--neg);background:color-mix(in srgb,var(--neg) 11%,var(--panel))}
+.osl.a b,.osl.a em{color:var(--aff)}
+.osl.n b,.osl.n em{color:var(--neg)}
+.osl.fresh{animation:gmPop .4s}
+.opool{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;min-height:3.4em}
+.ochip{cursor:pointer;font:inherit;font-weight:800;font-size:1.2em;line-height:1.15;padding:.4em .9em;border-radius:14px;border:2px solid;background:var(--panel);color:var(--ink)}
+.ochip .zh{display:block;font-size:.78em;color:var(--fg-2)}
+.ochip.a{border-color:var(--aff)}
+.ochip.n{border-color:var(--neg)}
+.ochip.no{animation:gmShake .45s;background:color-mix(in srgb,var(--coral) 12%,var(--panel))}
+/* toolbox: strong or weak */
+.sresn{display:flex;flex-direction:column;gap:.1em;max-width:27em;margin-left:auto;font-size:1.3em;font-weight:800;line-height:1.25;padding:.45em .9em;border-radius:14px;background:color-mix(in srgb,var(--accent) 9%,var(--panel));border:2px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.sresn .k{font-family:var(--font-display);letter-spacing:.12em;text-transform:uppercase;font-size:.62em;color:var(--accent)}
+.sresn .zh{font-size:.78em;color:var(--fg-2);font-weight:700}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.6em;min-height:0}
+.scard{display:flex;flex-direction:column;gap:.35em;padding:.6em .75em;border-radius:16px;background:var(--panel);border:2px solid color-mix(in srgb,var(--reason) 35%,var(--line));min-width:0}
+.scard p{margin:0;font-size:1.12em;line-height:1.3;flex:1}
+.scard .sbtn{display:flex;gap:.4em}
+.scard .sbtn button{flex:1;cursor:pointer;font:inherit;font-weight:800;font-size:1.02em;padding:.32em .3em;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);line-height:1.15;white-space:nowrap}
+.scard .sbtn button .zh{display:inline;font-size:.82em;color:var(--fg-2);margin-left:.25em}
+.scard .sfb{display:none;font-weight:800;font-size:.92em;line-height:1.22}
+.scard .sfb .zh{display:block;font-size:.88em;color:var(--fg-2);font-weight:700}
+.scard.is-right{border-color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--panel))}
+.scard.is-wrong{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 8%,var(--panel))}
+.scard.is-right .sfb{color:var(--green)}
+.scard.is-wrong .sfb{color:var(--coral)}
+.scard.is-right .sbtn,.scard.is-wrong .sbtn{display:none}
+.scard.is-right .sfb,.scard.is-wrong .sfb{display:block}
+.sscore{font-family:var(--font-display);font-weight:800;font-size:1.35em}
+.sscore .zh{display:inline;font-size:.7em;color:var(--fg-2);margin-left:.3em}
+/* toolbox: live game */
+.live{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.1em;min-height:0;align-items:center}
+.lsteps{list-style:none;margin:0;padding:0;display:grid;gap:.55em}
+.lsteps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:.8em;align-items:center;padding:.5em .9em;border-radius:16px;background:var(--panel);border:2px solid var(--line)}
+.lsteps .n{width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.1em;color:#fff;background:var(--accent)}
+.lsteps p{margin:0;font-size:1.28em;font-weight:700;line-height:1.3}
+.lsteps p .zh{display:block;font-size:.8em;color:var(--fg-2)}
+.lside{display:flex;flex-direction:column;align-items:center;gap:.5em}
+.lqr{width:11.5em;padding:.5em;border-radius:16px;background:#FFFDF8;border:2px solid var(--line)}
+.lqr svg{width:100%;height:auto;display:block}
+.lside .cap{font-weight:800;text-align:center;font-size:1.1em}
+.lside .cap .zh{display:block;font-size:.85em;color:var(--fg-2)}
+#s3-feedback .fbrow .zh{display:block;font-size:.8em;color:var(--fg-2);font-weight:700;margin-top:.1em;letter-spacing:0}
+#s3-feedback .fbgrid{gap:.38em}
+#s3-feedback .fbrow{grid-template-columns:minmax(0,.78fr) minmax(0,1fr) minmax(0,1.38fr);gap:.45em}
+#s3-feedback .fbrow>span{font-size:1.06em;padding:.34em .7em;line-height:1.25}
+#s3-feedback .kp{font-size:1.08em!important;padding:.45em .9em}
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:16/10){
+  #s1-which .sup-table{gap:.4em .8em}
+  #s1-which .sup-table .a.det{gap:8px}
+  #s1-which .sup-table .a.det .gm-chip{min-height:44px}
+}
+@media (max-aspect-ratio:1/1){
+  #s1-which .sup-table .a.det .gm-chip,#s3-fill .fz .gm-chip{min-height:44px}
+  .cxstage{position:static;align-self:center;margin-top:.4em;font-size:.8em}
+  .title-slide.has-cast .t-title{max-width:none}
+  .guide .bub{display:none}
+  .guide .cxw,.duo .cxw{width:3.4em}
+  #s1-which .sup-table,#s3-fill .sup-table{grid-template-columns:minmax(0,1fr)}
+  #s1-which .sup-table .a.det{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #s1-which .sup-table .s,#s3-fill .sup-table .s{margin-top:.35em}
+  #s1-sign .ctrls,#s1-which .ctrls,#s3-fill .ctrls{flex-wrap:wrap}
+  .gm-say{margin-left:0;flex-basis:100%}
+  .tocbar .x{display:none}
+  .cast3,.tools,.buzz,.spin,.dt,.live{grid-template-columns:minmax(0,1fr)}
+  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+  .oslots{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dlist{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dsp{padding:.45em .6em}
+  .dclock{font-size:4.6em}
+  .wheelbox{width:min(100%,20em)}
+  .tools.fill,.buzz.fill,.spin.fill,.dt.fill,.ord.fill,.sgrid.fill,.live.fill{flex:none}
+  #s3-feedback .fbrow .zh{font-size:.84em}
+  #s3-feedback .fbrow{grid-template-columns:minmax(0,1fr)}
+  #s1-sign .fill{justify-content:flex-start!important}
+  #s1-sign .spm .sp{font-size:1.02em;letter-spacing:.02em;padding:.5em .3em}
+}
+@media (max-width:520px){
+  #s1-which .sup-table .a.det{grid-template-columns:1fr 1fr}
+  .sgrid{grid-template-columns:minmax(0,1fr)}
+  .tchips{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .duo b{font-size:.9em}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide.on .cxring{animation:none}
+  .wheel .wg{transition-duration:.35s}
+  .gm-chip.no,.spm .tx.no,.spm .sp.no,.ochip.no,.tm.pop,.osl.fresh,.sres.got .rl,.dpanel.ring{animation:none}
+}
+
 </style>
 </head>
 <body>
 <main class="deck">
-<section class="slide title-slide" id="title" data-sect="Debate Now" style="--accent:var(--yellow)" aria-label="Debate Now">
+<section class="slide title-slide has-cast" id="title" data-sect="Debate Now" style="--accent:var(--yellow)" aria-label="Debate Now">
 
 <div class="t-label">Grade 9 Debate Mini-Course · Group C</div>
 <h1 class="t-title">Debate Now</h1>
@@ -660,11 +956,12 @@ img.zoomable{cursor:zoom-in}
   <span class="tag lg">Affirmative vs. Negative <span class="zh">正方對反方</span></span>
   <span class="tag lg">Debate Day · Wed 1/13 <span class="zh">辯論日</span></span>
 </div>
+<div class="cxstage" aria-hidden="true"><span class="cxring" style="--c:var(--aff)"><span class="cxw" data-cx="pro" data-mood="happy" aria-hidden="true"></span></span><span class="cxring mid" style="--c:var(--gold)"><span class="cxw" data-cx="hoot" data-mood="smile" data-cls="bob" aria-hidden="true"></span></span><span class="cxring" style="--c:var(--neg)"><span class="cxw" data-cx="con" data-mood="happy" aria-hidden="true"></span></span></div>
 </section>
 <section class="slide " id="toc" data-sect="Contents" style="--accent:var(--yellow)" aria-label="Contents">
-<div class="top"><div><div class="eyebrow">Contents</div><h2 class="h1">Our six Wednesdays<span class="zh">我們的六個星期三</span></h2></div></div><div class="toc toc6"><button class="tocc" type="button" data-goto="s1-title" style="--c:var(--s1)"><span class="k">Session 1</span><span class="d">11/25</span><span class="p">Period 7</span><span class="t">Start strong</span><span class="x">Teams · Google Classroom · Team Board · what debate is</span></button><button class="tocc" type="button" data-goto="s2-title" style="--c:var(--s2)"><span class="k">Session 2</span><span class="d">12/9</span><span class="p">Period 7</span><span class="t">Resolutions &amp; reasons</span><span class="x">Resolution vote · matchups · strong reasons</span></button><button class="tocc" type="button" data-goto="s3-title" style="--c:var(--s3)"><span class="k">Session 3</span><span class="d">12/16</span><span class="p">Periods 5–7</span><span class="t">Reasons → speech</span><span class="x">Supports · signposts · Homework 1 in class · speech structure</span></button><div class="tocc soon" style="--c:var(--s4)"><span class="k">Session 4</span><span class="d">12/30</span><span class="p">Periods 5–7</span><span class="t">Polish &amp; practice</span><span class="x">Revise · delivery · practice debates</span><span class="soonl">Slides coming soon · 投影片即將開放</span></div><div class="tocc soon" style="--c:var(--s5)"><span class="k">Session 5</span><span class="d">1/6</span><span class="p">Period 7</span><span class="t">Dress rehearsal</span><span class="x">Debate Day rules · run-through</span><span class="soonl">Slides coming soon · 投影片即將開放</span></div><div class="tocc soon" style="--c:var(--green)"><span class="k">Debate Day</span><span class="d">1/13</span><span class="p">Periods 5–7</span><span class="t">Every team debates</span><span class="x">Judges · results</span><span class="soonl">Slides coming soon · 投影片即將開放</span></div></div>
+<div class="top"><div><div class="eyebrow">Contents</div><h2 class="h1">Our six Wednesdays<span class="zh">我們的六個星期三</span></h2></div></div><div class="toc toc6"><button class="tocc" type="button" data-goto="s1-title" style="--c:var(--s1)"><span class="k">Session 1</span><span class="d">11/25</span><span class="p">Period 7</span><span class="t">Start strong</span><span class="x">Teams · Google Classroom · Team Board · what debate is</span></button><button class="tocc" type="button" data-goto="s2-title" style="--c:var(--s2)"><span class="k">Session 2</span><span class="d">12/9</span><span class="p">Period 7</span><span class="t">Resolutions &amp; reasons</span><span class="x">Resolution vote · matchups · strong reasons</span></button><button class="tocc" type="button" data-goto="s3-title" style="--c:var(--s3)"><span class="k">Session 3</span><span class="d">12/16</span><span class="p">Periods 5–7</span><span class="t">Reasons → speech</span><span class="x">Supports · signposts · Homework 1 in class · speech structure</span></button><div class="tocc soon" style="--c:var(--s4)"><span class="k">Session 4</span><span class="d">12/30</span><span class="p">Periods 5–7</span><span class="t">Polish &amp; practice</span><span class="x">Revise · delivery · practice debates</span><span class="soonl">Slides coming soon · 投影片即將開放</span></div><div class="tocc soon" style="--c:var(--s5)"><span class="k">Session 5</span><span class="d">1/6</span><span class="p">Period 7</span><span class="t">Dress rehearsal</span><span class="x">Debate Day rules · run-through</span><span class="soonl">Slides coming soon · 投影片即將開放</span></div><div class="tocc soon" style="--c:var(--green)"><span class="k">Debate Day</span><span class="d">1/13</span><span class="p">Periods 5–7</span><span class="t">Every team debates</span><span class="x">Judges · results</span><span class="soonl">Slides coming soon · 投影片即將開放</span></div><button class="tocbar" type="button" data-goto="tb-home"><span class="cxw" data-cx="hoot" data-mood="smile" aria-hidden="true"></span><span class="k">Toolbox</span><span class="t">Games &amp; tools<span class="zh">遊戲與工具</span></span><span class="x">Buzzer quiz · team spinner · debate timer · live game</span><span class="go" aria-hidden="true">→</span></button></div>
 </section>
-<section class="slide title-slide" id="s1-title" data-sect="Session 1 · 11/25" style="--accent:var(--s1)" aria-label="Session 1 · 11/25">
+<section class="slide title-slide has-cast" id="s1-title" data-sect="Session 1 · 11/25" style="--accent:var(--s1)" aria-label="Session 1 · 11/25">
 
 <div class="t-label">Session 1 · Wed 11/25 · Period 7</div>
 <h1 class="t-title">Start strong</h1>
@@ -675,6 +972,7 @@ img.zoomable{cursor:zoom-in}
   <span class="tag lg">Team Board tour <span class="zh">導覽</span></span>
   <span class="tag lg">Unit 1 · What is debate?</span>
 </div>
+<div class="cxstage" aria-hidden="true"><span class="cxring" style="--c:var(--aff)"><span class="cxw" data-cx="pro" data-mood="happy" aria-hidden="true"></span></span><span class="cxring mid" style="--c:var(--gold)"><span class="cxw" data-cx="hoot" data-mood="smile" data-cls="bob" aria-hidden="true"></span></span><span class="cxring" style="--c:var(--neg)"><span class="cxw" data-cx="con" data-mood="happy" aria-hidden="true"></span></span></div>
 </section>
 <section class="slide " id="s1-goals" data-sect="Session 1 · 11/25" style="--accent:var(--s1)" aria-label="Session 1 · 11/25">
 <div class="top"><div><div class="eyebrow">Session 1 · Today's goals</div><h2 class="h1">By the end of today, I can …<span class="zh">今天結束時，我能夠……</span></h2></div></div>
@@ -833,7 +1131,7 @@ img.zoomable{cursor:zoom-in}
   <span class="ans mel-ans" style="font-size:1.25em;font-weight:700">Melanie. In a debate we follow <b>rules</b>, take <b>turns</b>, and <b>never shout</b>.<span class="zh" style="display:block;font-size:.82em;color:var(--fg-2)">辯論要遵守規則、輪流發言，不大吼大叫。</span></span></div>
 </div>
 </section>
-<section class="slide title-slide" id="s2-title" data-sect="Session 2 · 12/9" style="--accent:var(--s2)" aria-label="Session 2 · 12/9">
+<section class="slide title-slide has-cast" id="s2-title" data-sect="Session 2 · 12/9" style="--accent:var(--s2)" aria-label="Session 2 · 12/9">
 
 <div class="t-label">Session 2 · Wed 12/9 · Period 7</div>
 <h1 class="t-title">Resolutions &amp; reasons</h1>
@@ -844,6 +1142,7 @@ img.zoomable{cursor:zoom-in}
   <span class="tag lg">Who debates whom <span class="zh">誰對誰</span></span>
   <span class="tag lg">Unit 2 · Strong reasons</span>
 </div>
+<div class="cxstage" aria-hidden="true"><span class="cxring" style="--c:var(--aff)"><span class="cxw" data-cx="pro" data-mood="happy" aria-hidden="true"></span></span><span class="cxring mid" style="--c:var(--gold)"><span class="cxw" data-cx="hoot" data-mood="smile" data-cls="bob" aria-hidden="true"></span></span><span class="cxring" style="--c:var(--neg)"><span class="cxw" data-cx="con" data-mood="happy" aria-hidden="true"></span></span></div>
 </section>
 <section class="slide " id="s2-goals" data-sect="Session 2 · 12/9" style="--accent:var(--s2)" aria-label="Session 2 · 12/9">
 <div class="top"><div><div class="eyebrow">Session 2 · Today's goals</div><h2 class="h1">By the end of today, I can …<span class="zh">今天結束時，我能夠……</span></h2></div></div>
@@ -959,7 +1258,7 @@ img.zoomable{cursor:zoom-in}
 <section class="slide " id="s1-judge" data-sect="Session 2 · 12/9" style="--accent:var(--s2)" aria-label="Session 2 · 12/9">
 <div class="top"><div><div class="eyebrow">Unit 2 · Practice</div><h2 class="h1">You are the judge<span class="zh">你是評審</span></h2></div><div class="frame" style="align-self:center">Which reason is strongest?<br>Show a, b or c with your fingers.</div></div><div class="carousel"><div class="item" style="flex-direction:column;gap:.8em" data-scope><div class="judge-q">Cats are better than dogs …</div><div class="opts"><div class="opt"><span class="l">a</span><span>because cats can see better in the dark.</span></div><div class="opt" data-right><span class="l">b</span><span>because cats are cleaner.</span></div><div class="opt"><span class="l">c</span><span>because hot dogs have mustard and cats don&#x27;t.</span></div></div><div class="why ans jw">Being clean matters to most pet owners. Seeing in the dark doesn&#x27;t help you as an owner, and hot dogs aren&#x27;t dogs.</div></div><div class="item" style="flex-direction:column;gap:.8em" data-scope><div class="judge-q">It is better to live in the country than the city …</div><div class="opts"><div class="opt"><span class="l">a</span><span>because the country has more good things.</span></div><div class="opt"><span class="l">b</span><span>because I like it.</span></div><div class="opt" data-right><span class="l">c</span><span>because the environment is cleaner.</span></div></div><div class="why ans jw">“More good things” is not specific, and “I like it” only convinces you.</div></div><div class="item" style="flex-direction:column;gap:.8em" data-scope><div class="judge-q">Teenagers should not smoke …</div><div class="opts"><div class="opt"><span class="l">a</span><span>because it makes their breath smell bad.</span></div><div class="opt"><span class="l">b</span><span>because I don&#x27;t like to smoke.</span></div><div class="opt" data-right><span class="l">c</span><span>because many people who begin smoking as teenagers later develop cancer.</span></div></div><div class="why ans jw">Cancer is a serious, specific result that convinces most people.</div></div><div class="item" style="flex-direction:column;gap:.8em" data-scope><div class="judge-q">The rainforests of the world should be protected …</div><div class="opts"><div class="opt"><span class="l">a</span><span>because rainforests are natural.</span></div><div class="opt" data-right><span class="l">b</span><span>because rainforests produce oxygen.</span></div><div class="opt"><span class="l">c</span><span>because trees are needed for wood to build houses.</span></div></div><div class="why ans jw">Oxygen is a clear, important reason. Wood for houses is a reason to cut trees down.</div></div><div class="cbar" style="margin-top:auto"><button class="btn cprev" type="button">← Back</button><span class="count"></span><button class="btn cnext" type="button">Next →</button><button class="btn" style="margin-left:auto" type="button" data-reveal=".item.cur .jw" data-mode="all" data-mark=".item.cur .opt">Show the strongest</button></div></div>
 </section>
-<section class="slide title-slide" id="s3-title" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
+<section class="slide title-slide has-cast" id="s3-title" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
 
 <div class="t-label">Session 3 · Wed 12/16 · Periods 5–7</div>
 <h1 class="t-title">From reasons to a speech</h1>
@@ -969,9 +1268,10 @@ img.zoomable{cursor:zoom-in}
   <span class="tag lg">Period 6 · Homework 1 in class <span class="zh">課堂作業 1</span></span>
   <span class="tag lg">Period 7 · How a speech works <span class="zh">講稿怎麼寫</span></span>
 </div>
+<div class="cxstage" aria-hidden="true"><span class="cxring" style="--c:var(--aff)"><span class="cxw" data-cx="pro" data-mood="happy" aria-hidden="true"></span></span><span class="cxring mid" style="--c:var(--gold)"><span class="cxw" data-cx="hoot" data-mood="smile" data-cls="bob" aria-hidden="true"></span></span><span class="cxring" style="--c:var(--neg)"><span class="cxw" data-cx="con" data-mood="happy" aria-hidden="true"></span></span></div>
 </section>
 <section class="slide " id="s3-goals" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
-<div class="top"><div><div class="eyebrow">Session 3 · Today's goals</div><h2 class="h1">By the end of today, I can …<span class="zh">今天結束時，我能夠……</span></h2></div></div>
+<div class="top"><div><div class="eyebrow">Session 3 · Today's goals</div><h2 class="h1">By the end of today, I can …<span class="zh">今天結束時，我能夠……</span></h2></div><div class="guide" style="--c:var(--gold-2)"><span class="cxw" data-cx="hoot" data-mood="smile" data-cls="bob" aria-hidden="true"></span><div class="bub">Three goals today. You can do it!<span class="zh">今天三個目標，你一定做得到！</span></div></div></div>
 <div class="grid3 fill" style="align-content:safe center">
   <div class="card acc" style="--c:var(--purple)"><span class="num" style="--c:var(--purple)">1</span><h3>Support my reasons<span class="zh">為理由提出證據</span></h3><p>with 2 types of support and a signpost.</p></div>
   <div class="card acc" style="--c:var(--orange)"><span class="num" style="--c:var(--orange)">2</span><h3>Write Homework 1 in class<span class="zh">在課堂上完成作業 1</span></h3><p>my 2 reasons, on the Team Board.</p></div>
@@ -1011,11 +1311,11 @@ img.zoomable{cursor:zoom-in}
 <div class="top"><div><div class="eyebrow">Unit 3 · Types of support</div><h2 class="h1">Four kinds of support<span class="zh">四種支持證據</span></h2></div></div><div class="grid4 stype fill" style="align-content:safe center"><div class="card acc" style="--c:var(--blue)"><h3>Explanation<span class="zh">解釋</span></h3><p>Explain how or why it happens.</p><span class="frame">Cats are independent, so …</span></div><div class="card acc" style="--c:var(--yellow)"><h3>Example<span class="zh">例子</span></h3><p>A real case, often from your own life.</p><span class="frame">For example, my cat can …</span></div><div class="card acc" style="--c:var(--green)"><h3>Statistic<span class="zh">統計數字</span></h3><p>A number, a percent, a fact you can count.</p><span class="frame">20% of all students …</span></div><div class="card acc" style="--c:var(--purple)"><h3>Expert opinion<span class="zh">專家意見</span></h3><p>What a doctor, scientist or report says.</p><span class="frame">According to Dr. Kittilove, …</span></div></div><div class="kp">Use <b>two different types</b> for each reason. A statistic + an example is stronger than two examples.<span class="zh">每個理由用兩種不同類型的證據。</span></div>
 </section>
 <section class="slide " id="s1-which" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
-<div class="top"><div><div class="eyebrow">Unit 3 · Practice</div><h2 class="h1">Which type of support?<span class="zh">這是哪一種證據？</span></h2></div></div>
-<div class="orbar"><span class="k o">Opinion</span><span>Cats are better than dogs.</span><span class="k r">Reason</span><span class="reason">This is because cats are cheaper to care for than dogs.</span></div><div class="fill" data-scope style="display:flex;flex-direction:column;gap:.7em"><div class="sup-table"><div class="s">1. At the Pets 4 You pet shop, a cat costs $100 while a dog costs $200.</div><div class="a slot-ans ty"><span>Statistic</span></div><div class="s">2. My friend had a really big dog, a Great Dane. That dog cost so much to keep because it ate so much food that they had to give it away.</div><div class="a slot-ans ty"><span>Example</span></div><div class="s">3. Cats are smaller, so they eat less food, and therefore you spend less money.</div><div class="a slot-ans ty"><span>Explanation</span></div><div class="s">4. According to the book How to Choose a Pet by Dr. Pickapet, published in 2007, cats are cheaper than dogs.</div><div class="a slot-ans ty"><span>Expert opinion</span></div></div><div class="ctrls"><button class="btn" type="button" data-reveal=".ty">Show next answer</button><button class="btn ghost" type="button" data-reveal=".ty" data-mode="all">All</button></div></div>
+<div class="top"><div><div class="eyebrow">Unit 3 · Practice · Which type of support?</div><h2 class="h1">Support detective<span class="zh">證據偵探：這是哪一種證據？</span></h2></div></div>
+<div class="orbar"><span class="k o">Opinion</span><span>Cats are better than dogs.</span><span class="k r">Reason</span><span class="reason">This is because cats are cheaper to care for than dogs.</span></div><div class="fill" data-scope style="display:flex;flex-direction:column;gap:.45em"><div class="sup-table"><div class="s">1. At the Pets 4 You pet shop, a cat costs $100 while a dog costs $200.</div><div class="a det ty" data-ans="Statistic" role="group" aria-label="Type of support"><button class="gm-chip" type="button" data-ok>Statistic</button><button class="gm-chip" type="button">Example</button><button class="gm-chip" type="button">Explanation</button><button class="gm-chip" type="button">Expert opinion</button></div><div class="s">2. My friend had a really big dog, a Great Dane. That dog cost so much to keep because it ate so much food that they had to give it away.</div><div class="a det ty" data-ans="Example" role="group" aria-label="Type of support"><button class="gm-chip" type="button">Statistic</button><button class="gm-chip" type="button" data-ok>Example</button><button class="gm-chip" type="button">Explanation</button><button class="gm-chip" type="button">Expert opinion</button></div><div class="s">3. Cats are smaller, so they eat less food, and therefore you spend less money.</div><div class="a det ty" data-ans="Explanation" role="group" aria-label="Type of support"><button class="gm-chip" type="button">Statistic</button><button class="gm-chip" type="button">Example</button><button class="gm-chip" type="button" data-ok>Explanation</button><button class="gm-chip" type="button">Expert opinion</button></div><div class="s">4. According to the book How to Choose a Pet by Dr. Pickapet, published in 2007, cats are cheaper than dogs.</div><div class="a det ty" data-ans="Expert opinion" role="group" aria-label="Type of support"><button class="gm-chip" type="button">Statistic</button><button class="gm-chip" type="button">Example</button><button class="gm-chip" type="button">Explanation</button><button class="gm-chip" type="button" data-ok>Expert opinion</button></div></div><div class="ctrls"><button class="btn" type="button" data-reveal=".ty">Show next answer</button><button class="btn ghost" type="button" data-reveal=".ty" data-mode="all">All</button><div class="gm-say" aria-live="polite" data-who="hoot"><span class="cxw" data-cx="hoot" data-mood="smile" aria-hidden="true"></span><div class="bub"><span class="en">Tap a type for each support.</span><span class="zh">替每個證據選一種類型。</span></div></div></div></div>
 </section>
 <section class="slide " id="s1-sign" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
-<div class="top"><div><div class="eyebrow">Unit 4 · Organizing your argument</div><h2 class="h1">Signposts: a short name for each reason<span class="zh">路標：每個理由的短名字</span></h2><p class="sub">Signposts help judges remember your reasons. Match each signpost with its reason.<span class="zh">路標要短、好記。請配對。</span></p></div></div><div class="fill" data-scope style="display:flex;flex-direction:column;gap:.7em;justify-content:center"><div class="spm"><span class="sp">COST</span><span class="m slot-ans spk-a"><span>b</span></span><div class="tx"><span class="l">a</span>Soccer is much easier than baseball. Baseball rules take hours to explain, and you need a bat, glove and baseball diamond to play.</div><span class="sp">COLOR</span><span class="m slot-ans spk-a"><span>d</span></span><div class="tx"><span class="l">b</span>Soccer tickets are much cheaper than baseball tickets. In this city, a baseball ticket costs about three times more.</div><span class="sp">EXCITEMENT</span><span class="m slot-ans spk-a"><span>c</span></span><div class="tx"><span class="l">c</span>Soccer is much more exciting than baseball. In baseball, 90% of the time the players are just standing around waiting.</div><span class="sp">SIMPLICITY</span><span class="m slot-ans spk-a"><span>a</span></span><div class="tx"><span class="l">d</span>Soccer uniforms are much more colorful than baseball uniforms. The New York Yankees have one of the most boring uniforms in the world.</div></div><div class="ctrls"><button class="btn" type="button" data-reveal=".spk-a" data-mode="all">Show answers</button></div></div>
+<div class="top"><div><div class="eyebrow">Unit 4 · Organizing your argument</div><h2 class="h1">Signposts: a short name for each reason<span class="zh">路標：每個理由的短名字</span></h2><p class="sub">Signposts help judges remember your reasons. Tap a signpost, then tap its reason.<span class="zh">路標要短、好記。先點路標，再點它的理由。</span></p></div></div><div class="fill" data-scope style="display:flex;flex-direction:column;gap:.7em;justify-content:center"><div class="spm"><button class="sp" type="button" data-k="b">COST</button><span class="m slot-ans spk-a"><span>b</span></span><button class="tx" type="button" data-l="a"><span class="l">a</span>Soccer is much easier than baseball. Baseball rules take hours to explain, and you need a bat, glove and baseball diamond to play.</button><button class="sp" type="button" data-k="d">COLOR</button><span class="m slot-ans spk-a"><span>d</span></span><button class="tx" type="button" data-l="b"><span class="l">b</span>Soccer tickets are much cheaper than baseball tickets. In this city, a baseball ticket costs about three times more.</button><button class="sp" type="button" data-k="c">EXCITEMENT</button><span class="m slot-ans spk-a"><span>c</span></span><button class="tx" type="button" data-l="c"><span class="l">c</span>Soccer is much more exciting than baseball. In baseball, 90% of the time the players are just standing around waiting.</button><button class="sp" type="button" data-k="a">SIMPLICITY</button><span class="m slot-ans spk-a"><span>a</span></span><button class="tx" type="button" data-l="d"><span class="l">d</span>Soccer uniforms are much more colorful than baseball uniforms. The New York Yankees have one of the most boring uniforms in the world.</button></div><div class="ctrls"><button class="btn" type="button" data-reveal=".spk-a" data-mode="all">Show answers</button><button class="btn ghost" type="button" data-sreset>Start again · 重來</button><div class="gm-say" aria-live="polite" data-who="hoot"><span class="cxw" data-cx="hoot" data-mood="smile" aria-hidden="true"></span><div class="bub"><span class="en">Tap a signpost, then its reason.</span><span class="zh">先點路標，再點它的理由。</span></div></div></div></div>
 </section>
 <section class="slide " id="s1-arg" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
 <div class="top"><div><div class="eyebrow">Unit 4 · Your argument</div><h2 class="h1">Every point has three parts<span class="zh">每個論點有三個部分</span></h2></div></div>
@@ -1076,10 +1376,10 @@ img.zoomable{cursor:zoom-in}
 <div class="top"><div><div class="eyebrow">Period 6 · Unit 3 · Giving support</div><h2 class="h1">The language of support<span class="zh">提出證據的句型</span></h2></div></div><div class="grid4 fill" style="align-content:safe center"><div class="card acc" style="--c:var(--yellow)"><h3 style="color:var(--yellow)">Examples<span class="zh">例子</span></h3><span class="frame" style="font-size:1.05em">For example, my dog can …</span><span class="frame" style="font-size:1.05em">For instance, my frog can …</span><span class="frame" style="font-size:1.05em">Let me give an example. …</span></div><div class="card acc" style="--c:var(--green)"><h3 style="color:var(--green)">Statistics<span class="zh">統計數字</span></h3><span class="frame" style="font-size:1.05em">20% of all women own …</span><span class="frame" style="font-size:1.05em">One out of five families own …</span><span class="frame" style="font-size:1.05em">1/5 of all people over 60 own …</span></div><div class="card acc" style="--c:var(--purple)"><h3 style="color:var(--purple)">Expert opinions<span class="zh">專家意見</span></h3><span class="frame" style="font-size:1.05em">According to Dr. Kittilove, most cats …</span><span class="frame" style="font-size:1.05em">A recent article in Dog Lover&#x27;s Magazine stated that …</span><span class="frame" style="font-size:1.05em">To quote Dr. Tweetman, “Most birds …”</span></div><div class="card acc" style="--c:var(--blue)"><h3 style="color:var(--blue)">Explanations<span class="zh">解釋</span></h3><span class="frame" style="font-size:1.05em">If we don&#x27;t feed our cats, they will …</span><span class="frame" style="font-size:1.05em">If we didn&#x27;t feed our dogs, they would …</span><span class="frame" style="font-size:1.05em">Cats are independent, so …</span></div></div>
 </section>
 <section class="slide " id="s3-fill" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
-<div class="top"><div><div class="eyebrow">Unit 3 · Practice</div><h2 class="h1">Add the missing words<span class="zh">填入缺少的字</span></h2></div></div><div class="fill" data-scope style="display:flex;flex-direction:column;gap:.7em;justify-content:safe center"><div class="sup-table" style="grid-template-columns:minmax(0,1fr) 12em"><div class="s">1. _____ the <i>Taipei Times</i>, by 2027 there will be more pets than children in Taiwan.</div><div class="a slot-ans fl"><span>According to<small style="display:block;font-size:.62em;color:var(--fg-2)">Expert opinion</small></span></div><div class="s">2. Technology is getting better, _____ computers are getting faster.</div><div class="a slot-ans fl"><span>so<small style="display:block;font-size:.62em;color:var(--fg-2)">Explanation</small></span></div><div class="s">3. _____ teachers didn't give tests, students _____ not study.</div><div class="a slot-ans fl"><span>If · would<small style="display:block;font-size:.62em;color:var(--fg-2)">Explanation</small></span></div><div class="s">4. _____ days of the week begin with the letter “S”.</div><div class="a slot-ans fl"><span>Two out of seven<small style="display:block;font-size:.62em;color:var(--fg-2)">Statistic</small></span></div><div class="s">5. _____, my grandmother smoked two packs of cigarettes every day, and she died of lung cancer.</div><div class="a slot-ans fl"><span>For example<small style="display:block;font-size:.62em;color:var(--fg-2)">Example</small></span></div></div><div class="ctrls"><button class="btn" type="button" data-reveal=".fl">Show next answer</button><button class="btn ghost" type="button" data-reveal=".fl" data-mode="all">All</button></div></div>
+<div class="top"><div><div class="eyebrow">Unit 3 · Practice</div><h2 class="h1">Add the missing words<span class="zh">點選缺少的字</span></h2></div></div><div class="fill" data-scope style="display:flex;flex-direction:column;gap:.7em;justify-content:safe center"><div class="sup-table"><div class="s">1. <span class="fz-blank" data-w="According to">_____</span> the <i>Taipei Times</i>, by 2027 there will be more pets than children in Taiwan.</div><div class="a fl fz" data-hint="Hint: the Taipei Times is a newspaper. Who says it?" data-hintzh="提示：Taipei Times 是一份報紙。是誰說的？" role="group" aria-label="Missing words"><button class="gm-chip" type="button">For example</button><button class="gm-chip" type="button" data-ok>According to</button><button class="gm-chip" type="button">Two out of seven</button><span class="ty2">Expert opinion</span></div><div class="s">2. Technology is getting better, <span class="fz-blank" data-w="so">_____</span> computers are getting faster.</div><div class="a fl fz" data-hint="Hint: the second part is the result." data-hintzh="提示：後半句是結果。" role="group" aria-label="Missing words"><button class="gm-chip" type="button">if</button><button class="gm-chip" type="button">according to</button><button class="gm-chip" type="button" data-ok>so</button><span class="ty2">Explanation</span></div><div class="s">3. <span class="fz-blank" data-w="If">_____</span> teachers didn't give tests, students <span class="fz-blank" data-w="would">_____</span> not study.</div><div class="a fl fz" data-hint="Hint: it isn&#x27;t real. Teachers do give tests." data-hintzh="提示：這不是真的，老師其實會考試。" role="group" aria-label="Missing words"><button class="gm-chip" type="button" data-ok>If · would</button><button class="gm-chip" type="button">Because · will</button><button class="gm-chip" type="button">For example · can</button><span class="ty2">Explanation</span></div><div class="s">4. <span class="fz-blank" data-w="Two out of seven">_____</span> days of the week begin with the letter “S”.</div><div class="a fl fz" data-hint="Hint: count them. Saturday, Sunday …" data-hintzh="提示：數一數：Saturday、Sunday……" role="group" aria-label="Missing words"><button class="gm-chip" type="button">According to</button><button class="gm-chip" type="button">If</button><button class="gm-chip" type="button" data-ok>Two out of seven</button><span class="ty2">Statistic</span></div><div class="s">5. <span class="fz-blank" data-w="For example">_____</span>, my grandmother smoked two packs of cigarettes every day, and she died of lung cancer.</div><div class="a fl fz" data-hint="Hint: it is a real story about one person." data-hintzh="提示：這是一個人的真實故事。" role="group" aria-label="Missing words"><button class="gm-chip" type="button">If</button><button class="gm-chip" type="button" data-ok>For example</button><button class="gm-chip" type="button">According to</button><span class="ty2">Example</span></div></div><div class="ctrls"><button class="btn" type="button" data-reveal=".fl">Show next answer</button><button class="btn ghost" type="button" data-reveal=".fl" data-mode="all">All</button><div class="gm-say" aria-live="polite" data-who="hoot"><span class="cxw" data-cx="hoot" data-mood="smile" aria-hidden="true"></span><div class="bub"><span class="en">Tap the missing words.</span><span class="zh">點選缺少的字。</span></div></div></div></div>
 </section>
 <section class="slide tight" id="s3-feedback" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
-<div class="top"><div><div class="eyebrow">Homework 1 · Before you write</div><h2 class="h1">Four common problems<span class="zh">四個常見問題</span></h2></div><div style="align-self:center"><div class="timer" data-sec="300" data-warn="60"><span class="lbl">Check</span><span class="t">5:00</span><button class="btn go" type="button">Start</button><button class="btn ghost rs" type="button">Reset</button></div></div></div><div class="fbgrid"><div class="fbrow"><span class="fp">The reason is too general.</span><span class="fw"><b>✗</b> Cats are better because they are good.</span><span class="fs"><b>✓</b> Cats are better because they are cheaper to care for.</span></div><div class="fbrow"><span class="fp">The support repeats the reason.</span><span class="fw"><b>✗</b> Cats are cheap. This is because they don&#x27;t cost much.</span><span class="fs"><b>✓</b> At the Pets 4 You shop, a cat costs $100, but a dog costs $200.</span></div><div class="fbrow"><span class="fp">The expert has no source.</span><span class="fw"><b>✗</b> Experts say cats are cheaper.</span><span class="fs"><b>✓</b> According to the book How to Choose a Pet by Dr. Pickapet (2007), cats are cheaper than dogs.</span></div><div class="fbrow"><span class="fp">Two teammates have the same reason.</span><span class="fw"><b>✗</b> “Money” and “Cheap” are the same idea.</span><span class="fs"><b>✓</b> Keep one. The other person chooses a new reason.</span></div></div><div class="kp" style="font-size:1.15em">Avoid these four problems when you write your reasons on the Team Board → <b>My Reasons</b>.<span class="zh">在 Team Board 的 My Reasons 寫理由時，避免這四個問題。</span></div>
+<div class="top"><div><div class="eyebrow">Homework 1 · Before you write</div><h2 class="h1">Four common problems<span class="zh">四個常見問題</span></h2></div><div style="align-self:center"><div class="timer" data-sec="300" data-warn="60"><span class="lbl">Check</span><span class="t">5:00</span><button class="btn go" type="button">Start</button><button class="btn ghost rs" type="button">Reset</button></div></div></div><div class="fbgrid"><div class="fbrow"><span class="fp">The reason is too general.<span class="zh">理由太籠統。</span></span><span class="fw"><b>✗</b> Cats are better because they are good.<span class="zh">貓比較好，因為牠們很好。</span></span><span class="fs"><b>✓</b> Cats are better because they are cheaper to care for.<span class="zh">貓比較好，因為養貓比較便宜。</span></span></div><div class="fbrow"><span class="fp">The support repeats the reason.<span class="zh">證據只是把理由再說一次。</span></span><span class="fw"><b>✗</b> Cats are cheap. This is because they don&#x27;t cost much.<span class="zh">貓很便宜，因為養貓不太花錢。</span></span><span class="fs"><b>✓</b> At the Pets 4 You shop, a cat costs $100, but a dog costs $200.<span class="zh">在 Pets 4 You 寵物店，貓 $100，狗卻要 $200。</span></span></div><div class="fbrow"><span class="fp">The expert has no source.<span class="zh">專家意見沒有說出處。</span></span><span class="fw"><b>✗</b> Experts say cats are cheaper.<span class="zh">專家說貓比較便宜。</span></span><span class="fs"><b>✓</b> According to the book How to Choose a Pet by Dr. Pickapet (2007), cats are cheaper than dogs.<span class="zh">根據 Pickapet 博士 2007 年的書，貓比狗便宜。</span></span></div><div class="fbrow"><span class="fp">Two teammates have the same reason.<span class="zh">兩個隊友的理由一樣。</span></span><span class="fw"><b>✗</b> “Money” and “Cheap” are the same idea.<span class="zh">「Money」和「Cheap」是同一個想法。</span></span><span class="fs"><b>✓</b> Keep one. The other person chooses a new reason.<span class="zh">留下一個，另一個人換一個新理由。</span></span></div></div><div class="kp" style="font-size:1.15em">Avoid these four problems when you write your reasons on the Team Board → <b>My Reasons</b>.<span class="zh">在 Team Board 的 My Reasons 寫理由時，避免這四個問題。</span></div>
 </section>
 <section class="slide tight" id="s1-hw" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
 <div class="top"><div><div class="eyebrow">Homework 1 · In class</div><h2 class="h1">Write up your two reasons<span class="zh">寫出你的兩個理由</span></h2></div><div style="align-self:center"><div class="timer" data-sec="2100" data-warn="300"><span class="lbl">Write</span><span class="t">35:00</span><button class="btn go" type="button">Start</button><button class="btn ghost rs" type="button">Reset</button></div></div></div>
@@ -1104,7 +1404,7 @@ img.zoomable{cursor:zoom-in}
 </div>
 </section>
 <section class="slide " id="s3-format" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
-<div class="top"><div><div class="eyebrow">Period 7 · Unit 6 · Debate format</div><h2 class="h1">The eight-speech debate<span class="zh">八人辯論的順序</span></h2></div></div><div class="kp">The Affirmative team wants the change, so it speaks <b>first and last</b>. Speakers take turns: one Affirmative, then one Negative.<span class="zh">正方想要改變，所以第一個和最後一個發言。正反方輪流上台。</span></div><div class="fill" style="display:flex;flex-direction:column;justify-content:safe center;gap:1em"><div class="order"><div class="spk a"><b>1</b><small>Aff 1st</small><em>2:30</em></div><div class="spk n"><b>2</b><small>Neg 1st</small><em>2:30</em></div><div class="spk a"><b>3</b><small>Aff 2nd</small><em>2:00</em></div><div class="spk n"><b>4</b><small>Neg 2nd</small><em>2:00</em></div><div class="spk a"><b>5</b><small>Aff 3rd</small><em>2:00</em></div><div class="spk n"><b>6</b><small>Neg 3rd</small><em>2:00</em></div><div class="spk n"><b>7</b><small>Neg Final</small><em>2:30</em></div><div class="spk a"><b>8</b><small>Aff Final</small><em>2:30</em></div></div><div class="grid2"><div class="card acc" style="--c:var(--blue)"><h3>2:30 · 1st and Final speakers<span class="zh">第一位與結辯</span></h3><p>About 220–275 words.</p></div>
+<div class="top"><div><div class="eyebrow">Period 7 · Unit 6 · Debate format</div><h2 class="h1">The eight-speech debate<span class="zh">八人辯論的順序</span></h2></div><div class="duo" aria-hidden="true"><div class="d1"><span class="cxw" data-cx="pro" data-mood="happy" data-cls="bob" aria-hidden="true"></span><b style="color:var(--aff)">Affirmative<span class="zh">正方</span></b></div><span class="vs">vs</span><div class="d1"><span class="cxw" data-cx="con" data-mood="smile" data-cls="bob" aria-hidden="true"></span><b style="color:var(--neg)">Negative<span class="zh">反方</span></b></div></div></div><div class="kp">The Affirmative team wants the change, so it speaks <b>first and last</b>. Speakers take turns: one Affirmative, then one Negative.<span class="zh">正方想要改變，所以第一個和最後一個發言。正反方輪流上台。</span></div><div class="fill" style="display:flex;flex-direction:column;justify-content:safe center;gap:1em"><div class="order"><div class="spk a"><b>1</b><small>Aff 1st</small><em>2:30</em></div><div class="spk n"><b>2</b><small>Neg 1st</small><em>2:30</em></div><div class="spk a"><b>3</b><small>Aff 2nd</small><em>2:00</em></div><div class="spk n"><b>4</b><small>Neg 2nd</small><em>2:00</em></div><div class="spk a"><b>5</b><small>Aff 3rd</small><em>2:00</em></div><div class="spk n"><b>6</b><small>Neg 3rd</small><em>2:00</em></div><div class="spk n"><b>7</b><small>Neg Final</small><em>2:30</em></div><div class="spk a"><b>8</b><small>Aff Final</small><em>2:30</em></div></div><div class="grid2"><div class="card acc" style="--c:var(--blue)"><h3>2:30 · 1st and Final speakers<span class="zh">第一位與結辯</span></h3><p>About 220–275 words.</p></div>
 <div class="card acc" style="--c:var(--orange)"><h3>2:00 · 2nd and 3rd speakers<span class="zh">第二、三位</span></h3><p>About 175–220 words.</p></div></div></div>
 </section>
 <section class="slide tight" id="s3-parts" data-sect="Session 3 · 12/16" style="--accent:var(--s3)" aria-label="Session 3 · 12/16">
@@ -1171,6 +1471,35 @@ img.zoomable{cursor:zoom-in}
     <p>No class on 12/23 (field trip). On 12/30, three periods: revise speeches, learn how speakers are scored, rehearse and hold practice debates.<span class="zh">12/23 校外教學不上課。12/30 三節課：修改講稿、學評分方式、排練和模擬辯論。</span></p>
     <p class="muted">Homework 2 is due <b style="color:var(--yellow)">Sunday 12/27, 11:59 PM</b>.<span class="zh">作業 2：12/27（日）晚上 11:59 前。</span></p></div>
 </div>
+</section>
+<section class="slide " id="tb-home" data-sect="Toolbox" style="--accent:var(--yellow)" aria-label="Toolbox">
+<div class="top"><div><div class="eyebrow">Toolbox · 工具箱</div><h2 class="h1">Games &amp; tools<span class="zh">遊戲與工具</span></h2></div></div>
+<div class="cast3"><div class="castc" style="--c:var(--gold-2)"><span class="cxw" data-cx="hoot" data-mood="smile" data-cls="bob" aria-hidden="true"></span><div><b>Coach Hoot<span class="zh">貓頭鷹教練</span></b><p>Coach: tips on your Team Board.<span class="zh">教練：在隊伍看板上給你提示。</span></p></div></div><div class="castc" style="--c:var(--aff)"><span class="cxw" data-cx="pro" data-mood="happy" data-cls="bob" aria-hidden="true"></span><div><b>Pro the Bear<span class="zh">正方小熊</span></b><p>Affirmative: agrees.<span class="zh">正方：同意辯題。</span></p></div></div><div class="castc" style="--c:var(--neg)"><span class="cxw" data-cx="con" data-mood="smile" data-cls="bob" aria-hidden="true"></span><div><b>Con the Cat<span class="zh">反方石虎</span></b><p>Negative: disagrees.<span class="zh">反方：反對辯題。</span></p></div></div></div>
+<div class="tools fill"><button class="tool" type="button" data-goto="tb-buzz" style="--c:var(--orange)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h14"/><path d="M7 16a5 5 0 0 1 10 0"/><path d="M12 7V4M6.5 9 4.8 7.3M17.5 9l1.7-1.7"/><path d="M4 20h16"/></svg></span><span class="t">Buzzer quiz<span class="zh">搶答遊戲</span></span><span class="x">Teams race to answer.<span class="zh">各隊搶答，記錄分數。</span></span></button><button class="tool" type="button" data-goto="tb-spin" style="--c:var(--purple)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12 5.6 18.4M12 12H3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span><span class="t">Team spinner<span class="zh">隊伍轉盤</span></span><span class="x">Who goes next? Spin!<span class="zh">下一隊是誰？轉轉看！</span></span></button><button class="tool" type="button" data-goto="tb-timer" style="--c:var(--yellow)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6M18.5 6.5l1.5-1.5"/></svg></span><span class="t">Debate timer<span class="zh">辯論計時器</span></span><span class="x">Speech times and the bell.<span class="zh">演講計時和主席的鈴聲。</span></span></button><button class="tool" type="button" data-goto="tb-order" style="--c:var(--green)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5l1.5-1v4M3.7 12.2c.4-.9 2.6-.9 2.5.5 0 1-2.5 1.8-2.5 3.3h2.6M3.8 17.5c.6-.7 2.5-.6 2.4.6-.1.9-1.3.8-1.3.8s1.4 0 1.4 1.1c0 1.2-2 1.2-2.6.4"/></svg></span><span class="t">Speech order<span class="zh">演講順序</span></span><span class="x">Put 8 speeches in order.<span class="zh">把八篇演講排好順序。</span></span></button><button class="tool" type="button" data-goto="tb-sort" style="--c:var(--blue)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></span><span class="t">Strong or weak?<span class="zh">有力還是薄弱？</span></span><span class="x">Judge 8 reasons.<span class="zh">判斷八個理由。</span></span></button><button class="tool" type="button" data-goto="tb-live" style="--c:var(--s5)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 17.5h4"/><path d="M9.5 9.5l2 2 3.5-4"/></svg></span><span class="t">Live game<span class="zh">即時遊戲</span></span><span class="x">Answer on your Team Board.<span class="zh">在隊伍看板上作答。</span></span></button></div>
+</section>
+<section class="slide " id="tb-buzz" data-sect="Toolbox" style="--accent:var(--orange)" aria-label="Toolbox">
+<div class="top"><div><div class="eyebrow">Toolbox · Buzzer quiz</div><h2 class="h1">Team buzzer quiz<span class="zh">隊伍搶答</span></h2></div><div class="guide" style="--c:var(--gold-2)"><span class="cxw" data-cx="hoot" data-mood="smile" data-cls="bob" aria-hidden="true"></span><div class="bub">Raise your hand to buzz in!<span class="zh">舉手搶答！最先答對的隊伍得一分。</span></div></div></div>
+<div class="buzz fill"><div class="bq"><div class="sets" role="group" aria-label="Question set"><button type="button" data-set="0" class="on">Debate basics<span class="zh">辯論基礎</span></button><button type="button" data-set="1">Speeches<span class="zh">講稿</span></button><button type="button" data-set="2">Language of support<span class="zh">證據句型</span></button></div><div class="qbox"><div class="bz-qn">Question <b class="qi">1</b> / <span class="qc">8</span></div><div class="qt"></div><div class="qz"></div><div class="bz-opts"><button class="op" type="button" data-i="0" style="--oc:var(--blue)"><span class="lt">A</span><span class="ot"></span></button><button class="op" type="button" data-i="1" style="--oc:var(--orange)"><span class="lt">B</span><span class="ot"></span></button><button class="op" type="button" data-i="2" style="--oc:var(--purple)"><span class="lt">C</span><span class="ot"></span></button><button class="op" type="button" data-i="3" style="--oc:var(--green)"><span class="lt">D</span><span class="ot"></span></button></div></div><div class="ctrls"><button class="btn ghost bprev" type="button">← Back · 上一題</button><button class="btn bshow" type="button">Show answer · 看答案</button><button class="btn bnext" type="button">Next · 下一題 →</button></div></div><div class="sb"><div class="sbh"><b>Scoreboard</b><span class="zh">計分板</span><span class="cxw" data-cx="hoot" data-mood="smile" aria-hidden="true"></span></div><div class="sbg"><div class="tm" data-t="A"><span class="L">A</span><span class="pt">0</span><button class="mn" type="button" aria-label="Team A minus one">−</button><button class="pl" type="button" aria-label="Team A plus one">+</button></div><div class="tm" data-t="B"><span class="L">B</span><span class="pt">0</span><button class="mn" type="button" aria-label="Team B minus one">−</button><button class="pl" type="button" aria-label="Team B plus one">+</button></div><div class="tm" data-t="C"><span class="L">C</span><span class="pt">0</span><button class="mn" type="button" aria-label="Team C minus one">−</button><button class="pl" type="button" aria-label="Team C plus one">+</button></div><div class="tm" data-t="D"><span class="L">D</span><span class="pt">0</span><button class="mn" type="button" aria-label="Team D minus one">−</button><button class="pl" type="button" aria-label="Team D plus one">+</button></div><div class="tm" data-t="E"><span class="L">E</span><span class="pt">0</span><button class="mn" type="button" aria-label="Team E minus one">−</button><button class="pl" type="button" aria-label="Team E plus one">+</button></div><div class="tm" data-t="F"><span class="L">F</span><span class="pt">0</span><button class="mn" type="button" aria-label="Team F minus one">−</button><button class="pl" type="button" aria-label="Team F plus one">+</button></div><div class="tm" data-t="G"><span class="L">G</span><span class="pt">0</span><button class="mn" type="button" aria-label="Team G minus one">−</button><button class="pl" type="button" aria-label="Team G plus one">+</button></div><div class="tm" data-t="H"><span class="L">H</span><span class="pt">0</span><button class="mn" type="button" aria-label="Team H minus one">−</button><button class="pl" type="button" aria-label="Team H plus one">+</button></div></div><button class="btn ghost sbreset" type="button">Reset scores · 分數歸零</button></div></div>
+</section>
+<section class="slide " id="tb-spin" data-sect="Toolbox" style="--accent:var(--purple)" aria-label="Toolbox">
+<div class="top"><div><div class="eyebrow">Toolbox · Team spinner</div><h2 class="h1">Team spinner<span class="zh">隊伍轉盤</span></h2></div></div>
+<div class="spin fill"><div class="wheelbox"><svg class="wheel" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="198" fill="#1D2B47"/><g class="wg"><path class="seg" data-t="A" fill="#2563C9" d="M200 200 L127.29 24.46 A190 190 0 0 1 272.71 24.46 Z"/><path class="seg" data-t="B" fill="#B9520B" d="M200 200 L272.71 24.46 A190 190 0 0 1 375.54 127.29 Z"/><path class="seg" data-t="C" fill="#6D3FC4" d="M200 200 L375.54 127.29 A190 190 0 0 1 375.54 272.71 Z"/><path class="seg" data-t="D" fill="#17784E" d="M200 200 L375.54 272.71 A190 190 0 0 1 272.71 375.54 Z"/><path class="seg" data-t="E" fill="#C2412D" d="M200 200 L272.71 375.54 A190 190 0 0 1 127.29 375.54 Z"/><path class="seg" data-t="F" fill="#8A5A00" d="M200 200 L127.29 375.54 A190 190 0 0 1 24.46 272.71 Z"/><path class="seg" data-t="G" fill="#34507F" d="M200 200 L24.46 272.71 A190 190 0 0 1 24.46 127.29 Z"/><path class="seg" data-t="H" fill="#0F766E" d="M200 200 L24.46 127.29 A190 190 0 0 1 127.29 24.46 Z"/><text data-t="A" x="200.00" y="68.00">A</text><text data-t="B" x="293.34" y="106.66">B</text><text data-t="C" x="332.00" y="200.00">C</text><text data-t="D" x="293.34" y="293.34">D</text><text data-t="E" x="200.00" y="332.00">E</text><text data-t="F" x="106.66" y="293.34">F</text><text data-t="G" x="68.00" y="200.00">G</text><text data-t="H" x="106.66" y="106.66">H</text></g></svg><div class="ptr"></div><button class="hub" type="button">SPIN<span class="zh">轉</span></button></div><div class="spinside"><div class="sres" aria-live="polite"><span class="cxw" data-cx="hoot" data-mood="think" aria-hidden="true"></span><span class="rl">?</span><span class="rt">Tap SPIN<span class="zh">按下 SPIN</span></span></div><div class="tin"><p>Teams on the wheel<span class="zh">轉盤上的隊伍（點一下可以拿掉或放回）</span></p><div class="tchips"><button type="button" data-t="A" aria-pressed="true">A</button><button type="button" data-t="B" aria-pressed="true">B</button><button type="button" data-t="C" aria-pressed="true">C</button><button type="button" data-t="D" aria-pressed="true">D</button><button type="button" data-t="E" aria-pressed="true">E</button><button type="button" data-t="F" aria-pressed="true">F</button><button type="button" data-t="G" aria-pressed="true">G</button><button type="button" data-t="H" aria-pressed="true">H</button></div></div><div class="optrow"><label><input type="checkbox" class="rmw" checked><span>Take the team off after it is picked<span class="zh">抽到的隊伍就從轉盤拿掉</span></span></label></div><div class="ctrls"><button class="btn spgo" type="button">Spin · 轉</button><button class="btn ghost spreset" type="button">Put all teams back · 全部放回</button></div></div></div>
+</section>
+<section class="slide " id="tb-timer" data-sect="Toolbox" style="--accent:var(--yellow)" aria-label="Toolbox">
+<div class="top"><div><div class="eyebrow">Toolbox · Debate timer</div><h2 class="h1">Debate timer<span class="zh">辯論計時器</span></h2></div><div class="guide" style="--c:var(--gold-2)"><span class="cxw" data-cx="hoot" data-mood="smile" data-cls="bob" aria-hidden="true"></span><div class="bub">1 ring: 30 seconds left. 2 rings: time is up.<span class="zh">響一聲：剩 30 秒。響兩聲：時間到。</span></div></div></div>
+<div class="dt fill" data-speeches="[[&quot;a&quot;, &quot;1st&quot;, &quot;第一位&quot;, 150], [&quot;n&quot;, &quot;1st&quot;, &quot;第一位&quot;, 150], [&quot;a&quot;, &quot;2nd&quot;, &quot;第二位&quot;, 120], [&quot;n&quot;, &quot;2nd&quot;, &quot;第二位&quot;, 120], [&quot;a&quot;, &quot;3rd&quot;, &quot;第三位&quot;, 120], [&quot;n&quot;, &quot;3rd&quot;, &quot;第三位&quot;, 120], [&quot;n&quot;, &quot;Final&quot;, &quot;結辯&quot;, 150], [&quot;a&quot;, &quot;Final&quot;, &quot;結辯&quot;, 150]]"><ol class="dlist"><li><button class="dsp a" type="button" data-i="0"><b>1</b><span>Aff 1st<span class="zh">正方第一位</span></span><em>2:30</em></button></li><li><button class="dsp n" type="button" data-i="1"><b>2</b><span>Neg 1st<span class="zh">反方第一位</span></span><em>2:30</em></button></li><li><button class="dsp a" type="button" data-i="2"><b>3</b><span>Aff 2nd<span class="zh">正方第二位</span></span><em>2:00</em></button></li><li><button class="dsp n" type="button" data-i="3"><b>4</b><span>Neg 2nd<span class="zh">反方第二位</span></span><em>2:00</em></button></li><li><button class="dsp a" type="button" data-i="4"><b>5</b><span>Aff 3rd<span class="zh">正方第三位</span></span><em>2:00</em></button></li><li><button class="dsp n" type="button" data-i="5"><b>6</b><span>Neg 3rd<span class="zh">反方第三位</span></span><em>2:00</em></button></li><li><button class="dsp n" type="button" data-i="6"><b>7</b><span>Neg Final<span class="zh">反方結辯</span></span><em>2:30</em></button></li><li><button class="dsp a" type="button" data-i="7"><b>8</b><span>Aff Final<span class="zh">正方結辯</span></span><em>2:30</em></button></li></ol><div class="dpanel"><div class="dwho"><span class="cxw" data-cx="pro" data-mood="smile" aria-hidden="true"></span><div><span class="dside"></span><span class="drole"></span></div></div><div class="dclock" role="timer">2:30</div><div class="dsig" aria-live="polite"></div><div class="ctrls"><button class="btn dgo" type="button">Start · 開始</button><button class="btn ghost dreset" type="button">Reset · 重來</button><button class="btn ghost dprev" type="button">← Back · 上一位</button><button class="btn dnext" type="button">Next speech · 下一位 →</button></div><div class="dbell"><label><input type="checkbox" class="dbon" checked>Bell<span class="zh">鈴聲</span></label><button class="btn ghost dtest" type="button">Test the bell · 試鈴</button></div></div></div>
+</section>
+<section class="slide " id="tb-order" data-sect="Toolbox" style="--accent:var(--green)" aria-label="Toolbox">
+<div class="top"><div><div class="eyebrow">Toolbox · Speech order</div><h2 class="h1">Put the speeches in order<span class="zh">把八篇演講排好順序</span></h2></div></div>
+<p class="sub" style="margin:0">Tap the speeches from 1 to 8.<span class="zh">從 1 到 8，依照順序點選演講。</span></p><div class="ord fill" data-speeches="[[&quot;a&quot;, &quot;1st&quot;, &quot;第一位&quot;, 150], [&quot;n&quot;, &quot;1st&quot;, &quot;第一位&quot;, 150], [&quot;a&quot;, &quot;2nd&quot;, &quot;第二位&quot;, 120], [&quot;n&quot;, &quot;2nd&quot;, &quot;第二位&quot;, 120], [&quot;a&quot;, &quot;3rd&quot;, &quot;第三位&quot;, 120], [&quot;n&quot;, &quot;3rd&quot;, &quot;第三位&quot;, 120], [&quot;n&quot;, &quot;Final&quot;, &quot;結辯&quot;, 150], [&quot;a&quot;, &quot;Final&quot;, &quot;結辯&quot;, 150]]"><div class="oslots"><div class="osl" data-n="0"><b>1</b><span class="oc"></span><em></em></div><div class="osl" data-n="1"><b>2</b><span class="oc"></span><em></em></div><div class="osl" data-n="2"><b>3</b><span class="oc"></span><em></em></div><div class="osl" data-n="3"><b>4</b><span class="oc"></span><em></em></div><div class="osl" data-n="4"><b>5</b><span class="oc"></span><em></em></div><div class="osl" data-n="5"><b>6</b><span class="oc"></span><em></em></div><div class="osl" data-n="6"><b>7</b><span class="oc"></span><em></em></div><div class="osl" data-n="7"><b>8</b><span class="oc"></span><em></em></div></div><div class="opool"><button class="ochip a" type="button" data-k="0">Aff 1st<span class="zh">正方第一位</span></button><button class="ochip n" type="button" data-k="1">Neg 1st<span class="zh">反方第一位</span></button><button class="ochip a" type="button" data-k="2">Aff 2nd<span class="zh">正方第二位</span></button><button class="ochip n" type="button" data-k="3">Neg 2nd<span class="zh">反方第二位</span></button><button class="ochip a" type="button" data-k="4">Aff 3rd<span class="zh">正方第三位</span></button><button class="ochip n" type="button" data-k="5">Neg 3rd<span class="zh">反方第三位</span></button><button class="ochip n" type="button" data-k="6">Neg Final<span class="zh">反方結辯</span></button><button class="ochip a" type="button" data-k="7">Aff Final<span class="zh">正方結辯</span></button></div><div class="ctrls"><button class="btn oshuf" type="button">Start again · 重來</button><button class="btn ghost oshow" type="button">Show answer · 看答案</button><div class="gm-say" aria-live="polite" data-who="hoot"><span class="cxw" data-cx="hoot" data-mood="smile" aria-hidden="true"></span><div class="bub"><span class="en">Who speaks first?</span><span class="zh">誰第一個發言？</span></div></div></div></div>
+</section>
+<section class="slide " id="tb-sort" data-sect="Toolbox" style="--accent:var(--blue)" aria-label="Toolbox">
+<div class="top"><div><div class="eyebrow">Toolbox · Unit 2 · Strong reasons</div><h2 class="h1">Strong or weak?<span class="zh">有力還是薄弱？</span></h2></div><div class="sresn"><span class="k">Resolution · 辯題</span><span>Our school should have a longer lunch break.</span><span class="zh">我們學校應該延長午餐時間。</span></div></div>
+<div class="sgrid fill"><div class="scard" data-s="1" data-why="Strong: logical." data-whyzh="有力：合乎邏輯。"><p>… because students need more time to eat slowly and digest their food.</p><div class="sbtn"><button type="button" data-v="1">Strong<span class="zh">有力</span></button><button type="button" data-v="0">Weak<span class="zh">薄弱</span></button></div><div class="sfb" aria-live="polite"></div></div><div class="scard" data-s="0" data-why="Weak: not convincing." data-whyzh="薄弱：沒有說服力。"><p>… because I like lunch.</p><div class="sbtn"><button type="button" data-v="1">Strong<span class="zh">有力</span></button><button type="button" data-v="0">Weak<span class="zh">薄弱</span></button></div><div class="sfb" aria-live="polite"></div></div><div class="scard" data-s="0" data-why="Weak: not logical." data-whyzh="薄弱：不合邏輯。"><p>… because the cafeteria has blue chairs.</p><div class="sbtn"><button type="button" data-v="1">Strong<span class="zh">有力</span></button><button type="button" data-v="0">Weak<span class="zh">薄弱</span></button></div><div class="sfb" aria-live="polite"></div></div><div class="scard" data-s="1" data-why="Strong: specific." data-whyzh="有力：具體清楚。"><p>… because many students have club meetings at lunch and can&#x27;t finish eating.</p><div class="sbtn"><button type="button" data-v="1">Strong<span class="zh">有力</span></button><button type="button" data-v="0">Weak<span class="zh">薄弱</span></button></div><div class="sfb" aria-live="polite"></div></div><div class="scard" data-s="1" data-why="Strong: convincing." data-whyzh="有力：有說服力。"><p>… because a longer rest helps students focus better in afternoon classes.</p><div class="sbtn"><button type="button" data-v="1">Strong<span class="zh">有力</span></button><button type="button" data-v="0">Weak<span class="zh">薄弱</span></button></div><div class="sfb" aria-live="polite"></div></div><div class="scard" data-s="0" data-why="Weak: not specific." data-whyzh="薄弱：不具體。"><p>… because lunch is good.</p><div class="sbtn"><button type="button" data-v="1">Strong<span class="zh">有力</span></button><button type="button" data-v="0">Weak<span class="zh">薄弱</span></button></div><div class="sfb" aria-live="polite"></div></div><div class="scard" data-s="0" data-why="Weak: not logical." data-whyzh="薄弱：不合邏輯。"><p>… because breakfast is the most important meal of the day.</p><div class="sbtn"><button type="button" data-v="1">Strong<span class="zh">有力</span></button><button type="button" data-v="0">Weak<span class="zh">薄弱</span></button></div><div class="sfb" aria-live="polite"></div></div><div class="scard" data-s="1" data-why="Strong: specific." data-whyzh="有力：具體清楚。"><p>… because the lunch line is long, so some students have only ten minutes to eat.</p><div class="sbtn"><button type="button" data-v="1">Strong<span class="zh">有力</span></button><button type="button" data-v="0">Weak<span class="zh">薄弱</span></button></div><div class="sfb" aria-live="polite"></div></div></div><div class="ctrls"><span class="sscore"><b class="sn">0</b> / 8 right<span class="zh">答對</span></span><button class="btn ghost sreset" type="button">Start again · 重來</button><div class="gm-say" aria-live="polite" data-who="hoot"><span class="cxw" data-cx="hoot" data-mood="smile" aria-hidden="true"></span><div class="bub"><span class="en">Strong reasons are logical, specific and convincing.</span><span class="zh">有力的理由：合乎邏輯、具體清楚、有說服力。</span></div></div></div>
+</section>
+<section class="slide " id="tb-live" data-sect="Toolbox" style="--accent:var(--s5)" aria-label="Toolbox">
+<div class="top"><div><div class="eyebrow">Toolbox · Live game</div><h2 class="h1">Live class game<span class="zh">全班即時遊戲</span></h2></div><div class="guide" style="--c:var(--gold-2)"><span class="cxw" data-cx="hoot" data-mood="happy" data-cls="bob" aria-hidden="true"></span><div class="bub">Fast and fair: every teammate counts!<span class="zh">又快又公平：每個隊友都算分！</span></div></div></div>
+<div class="live fill"><ol class="lsteps"><li><span class="n">1</span><p>Open your Team Board on your iPad.<span class="zh">打開你 iPad 上的隊伍看板。</span></p></li><li><span class="n">2</span><p>When the game starts, it pops up on your board.<span class="zh">遊戲開始時，會自動出現在你的看板上。</span></p></li><li><span class="n">3</span><p>Read the question on the screen. Answer on your own board.<span class="zh">看螢幕上的題目，在自己的看板上作答。</span></p></li><li><span class="n">4</span><p>Every teammate who is right scores for your team. It's fair for teams of 3 and 4.<span class="zh">每位答對的隊友都幫隊伍得分。對 3 人隊和 4 人隊都公平。</span></p></li></ol><div class="lside"><div class="lqr"><svg viewBox="0 0 212 212" class="segno"><g transform="scale(4)"><path fill="#fffdf8" d="M0 0h53v53h-53z"/><path class="qrline" stroke="#1d2b47" d="M2 2.5h7m4 0h1m3 0h1m2 0h3m1 0h2m1 0h2m1 0h8m4 0h1m1 0h7m-49 1h1m5 0h1m1 0h2m1 0h2m1 0h1m3 0h3m1 0h1m1 0h2m4 0h1m3 0h1m1 0h5m1 0h1m5 0h1m-49 1h1m1 0h3m1 0h1m1 0h6m1 0h2m5 0h6m1 0h1m5 0h2m2 0h2m1 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h3m1 0h1m1 0h2m1 0h2m2 0h3m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m5 0h2m3 0h1m3 0h6m1 0h3m1 0h1m3 0h2m4 0h1m1 0h3m1 0h1m-49 1h1m5 0h1m5 0h2m1 0h5m1 0h2m3 0h2m6 0h2m1 0h2m3 0h1m5 0h1m-49 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-41 1h1m2 0h5m2 0h1m3 0h1m3 0h3m4 0h1m1 0h1m-36 1h1m5 0h1m1 0h5m1 0h2m3 0h9m1 0h1m1 0h1m1 0h1m1 0h8m2 0h3m-45 1h2m3 0h1m3 0h1m1 0h1m1 0h2m1 0h16m3 0h5m2 0h2m-46 1h1m1 0h1m2 0h1m1 0h6m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m5 0h2m2 0h1m1 0h2m2 0h1m1 0h3m-48 1h3m1 0h1m4 0h1m2 0h4m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m4 0h2m3 0h3m1 0h1m-47 1h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m1 0h1m1 0h3m1 0h2m1 0h3m1 0h3m3 0h1m1 0h2m1 0h1m2 0h2m1 0h2m-42 1h1m1 0h3m2 0h1m3 0h8m1 0h1m2 0h2m1 0h1m5 0h1m2 0h6m-48 1h2m1 0h1m2 0h5m4 0h1m2 0h1m1 0h4m2 0h2m1 0h1m1 0h1m3 0h1m1 0h2m4 0h1m1 0h4m-49 1h1m7 0h2m2 0h1m5 0h2m1 0h1m2 0h1m3 0h2m2 0h2m1 0h1m1 0h2m2 0h1m3 0h2m1 0h1m-48 1h1m3 0h5m2 0h3m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m5 0h4m1 0h2m4 0h1m-43 1h2m2 0h1m2 0h4m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m2 0h1m-49 1h1m3 0h4m1 0h1m2 0h1m3 0h2m7 0h1m3 0h5m5 0h3m1 0h1m1 0h2m1 0h1m-49 1h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m5 0h2m1 0h1m1 0h4m1 0h1m1 0h3m8 0h3m1 0h2m-49 1h1m4 0h3m1 0h1m7 0h2m3 0h3m1 0h2m1 0h1m1 0h1m2 0h3m1 0h5m3 0h1m-47 1h5m4 0h1m2 0h2m1 0h2m2 0h3m1 0h1m1 0h1m1 0h1m1 0h6m2 0h7m3 0h2m-46 1h6m2 0h4m5 0h8m4 0h3m3 0h1m1 0h5m1 0h3m-45 1h1m3 0h2m1 0h1m1 0h1m1 0h1m2 0h5m3 0h5m2 0h1m3 0h4m3 0h2m-46 1h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h3m1 0h2m1 0h1m1 0h2m1 0h2m-49 1h2m2 0h1m3 0h2m1 0h2m1 0h1m3 0h2m1 0h2m3 0h1m1 0h5m2 0h3m2 0h1m3 0h1m-43 1h1m1 0h5m1 0h1m1 0h2m2 0h1m1 0h3m1 0h6m1 0h1m1 0h6m1 0h7m1 0h3m-49 1h2m1 0h3m2 0h3m1 0h5m2 0h4m1 0h1m1 0h1m2 0h2m2 0h2m4 0h1m1 0h1m2 0h3m-47 1h2m2 0h6m1 0h2m1 0h4m1 0h1m4 0h3m2 0h3m1 0h2m1 0h1m2 0h1m2 0h2m1 0h3m-47 1h1m1 0h2m2 0h7m1 0h1m1 0h1m4 0h2m1 0h1m1 0h4m2 0h1m2 0h2m1 0h3m1 0h1m1 0h1m-46 1h5m1 0h1m2 0h3m1 0h1m1 0h2m3 0h2m1 0h1m2 0h1m2 0h1m3 0h1m2 0h1m1 0h2m2 0h5m1 0h1m-47 1h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m2 0h2m2 0h1m1 0h2m6 0h2m5 0h1m-48 1h1m2 0h5m1 0h2m2 0h2m5 0h2m3 0h1m1 0h1m1 0h3m3 0h3m1 0h1m1 0h1m1 0h2m1 0h3m-48 1h1m2 0h2m1 0h2m1 0h1m2 0h2m2 0h4m2 0h3m1 0h2m1 0h6m1 0h2m2 0h1m1 0h5m-46 1h2m1 0h3m6 0h3m1 0h2m1 0h1m3 0h1m1 0h1m1 0h3m2 0h1m1 0h1m3 0h1m1 0h4m2 0h1m-49 1h2m2 0h2m5 0h6m1 0h1m3 0h3m1 0h1m1 0h2m2 0h3m3 0h3m4 0h1m1 0h2m-49 1h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h4m1 0h4m2 0h1m3 0h1m3 0h1m1 0h3m2 0h1m3 0h2m-49 1h6m6 0h1m2 0h1m2 0h2m2 0h3m2 0h5m1 0h1m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m-47 1h1m3 0h3m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h2m4 0h3m1 0h8m1 0h3m-48 1h3m4 0h2m2 0h3m4 0h2m1 0h1m1 0h1m8 0h1m1 0h1m1 0h3m1 0h1m2 0h3m1 0h1m-49 1h3m3 0h3m1 0h2m1 0h2m2 0h2m1 0h7m2 0h2m3 0h4m1 0h6m1 0h3m-41 1h3m1 0h3m2 0h1m1 0h1m1 0h2m3 0h8m2 0h2m1 0h2m3 0h2m-46 1h7m2 0h4m1 0h1m3 0h1m3 0h1m1 0h1m1 0h4m1 0h2m3 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-49 1h1m5 0h1m5 0h2m3 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h2m2 0h1m-49 1h1m1 0h3m1 0h1m4 0h1m2 0h3m5 0h6m3 0h1m1 0h4m1 0h1m1 0h5m1 0h2m-48 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m3 0h6m2 0h1m1 0h3m3 0h2m2 0h1m1 0h1m-49 1h1m1 0h3m1 0h1m3 0h3m7 0h6m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m-47 1h1m5 0h1m2 0h1m1 0h1m2 0h7m2 0h2m4 0h1m2 0h1m1 0h1m1 0h1m3 0h3m5 0h1m-49 1h7m1 0h7m1 0h1m3 0h1m1 0h3m1 0h1m2 0h1m2 0h3m1 0h1m2 0h6m3 0h1"/></g></svg></div><div class="cap">Scan to open the Team Board<span class="zh">掃描開啟隊伍看板</span></div></div></div>
 </section>
 </main>
 <nav class="nav" aria-label="Slide navigation"><span class="sect" id="sect"></span><div class="mid"><button class="navbtn" id="prev" type="button" aria-label="Previous slide">←</button><span class="counter" id="counter">1 / 1</span><button class="navbtn" id="next" type="button" aria-label="Next slide">→</button></div><div class="end"><button class="navbtn" id="fs" type="button" aria-label="Full screen" aria-pressed="false" title="Full screen (F)"><svg class="i-enter" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-exit" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="navbtn" id="home" type="button" aria-label="Contents">☰</button></div></nav>
@@ -1577,6 +1906,524 @@ img.zoomable{cursor:zoom-in}
     fa.textContent = anyOff ? 'Hide all · 全部蓋回' : 'Show all · 全部翻開';
   });
 })();
+</script>
+<script>
+/* Debate cast — original characters drawn in code (no images).
+   Hoot: owl coach (gold). Pro: Formosan black bear, Affirmative (green). Con: leopard cat, Negative (coral).
+   CAST.svg(who, mood, opts) -> SVG string. who: 'hoot'|'pro'|'con'. mood: 'smile'|'happy'|'think'|'wow'|'oops'. */
+var CAST = (function () {
+  var INK = '#1D2B47', CREAM = '#FFFDF8';
+  function eyes(cx1, cx2, cy, r, mood, lid) {
+    var s = '';
+    if (mood === 'happy') {
+      s += '<path d="M' + (cx1 - r) + ' ' + (cy + 1) + ' Q' + cx1 + ' ' + (cy - r - 1) + ' ' + (cx1 + r) + ' ' + (cy + 1) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+      s += '<path d="M' + (cx2 - r) + ' ' + (cy + 1) + ' Q' + cx2 + ' ' + (cy - r - 1) + ' ' + (cx2 + r) + ' ' + (cy + 1) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+      return s;
+    }
+    var pr = mood === 'wow' ? r * 0.62 : r * 0.5, dx = mood === 'think' ? r * 0.35 : 0, dy = mood === 'think' ? -r * 0.35 : 0;
+    s += '<g class="cx-eyes">';
+    [cx1, cx2].forEach(function (cx) {
+      if (lid) s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="1.6"/>';
+      s += '<circle cx="' + (cx + dx) + '" cy="' + (cy + dy) + '" r="' + pr + '" fill="' + INK + '"/>';
+      s += '<circle cx="' + (cx + dx + pr * 0.35) + '" cy="' + (cy + dy - pr * 0.4) + '" r="' + (pr * 0.32) + '" fill="#fff"/>';
+    });
+    s += '<\/g>';
+    if (mood === 'oops') s += '<path d="M' + (cx1 - r) + ' ' + (cy - r - 3) + ' l' + (r * 1.6) + ' 3 M' + (cx2 + r) + ' ' + (cy - r - 3) + ' l' + (-r * 1.6) + ' 3" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>';
+    if (mood === 'think') s += '<path d="M' + (cx2 - r) + ' ' + (cy - r - 5) + ' q' + r + ' -4 ' + (r * 2) + ' 0" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>';
+    return s;
+  }
+  function mouth(cx, cy, w, mood, color) {
+    color = color || INK;
+    if (mood === 'happy') return '<path d="M' + (cx - w) + ' ' + cy + ' Q' + cx + ' ' + (cy + w * 1.3) + ' ' + (cx + w) + ' ' + cy + ' Z" fill="#C2412D" stroke="' + color + '" stroke-width="2" stroke-linejoin="round"/>';
+    if (mood === 'wow') return '<ellipse cx="' + cx + '" cy="' + (cy + 2) + '" rx="' + (w * 0.45) + '" ry="' + (w * 0.6) + '" fill="' + INK + '"/>';
+    if (mood === 'oops') return '<path d="M' + (cx - w * 0.8) + ' ' + (cy + 4) + ' q' + (w * 0.4) + ' -4 ' + (w * 0.8) + ' 0 t' + (w * 0.8) + ' 0" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/>';
+    if (mood === 'think') return '<path d="M' + (cx - w * 0.6) + ' ' + (cy + 3) + ' L' + (cx + w * 0.6) + ' ' + (cy + 1) + '" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/>';
+    return '<path d="M' + (cx - w * 0.8) + ' ' + cy + ' Q' + cx + ' ' + (cy + w * 0.9) + ' ' + (cx + w * 0.8) + ' ' + cy + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+  function hoot(mood) {
+    var s = '';
+    s += '<path d="M28 44 L22 18 L42 34 Z" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path d="M92 44 L98 18 L78 34 Z" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="78" rx="40" ry="46" fill="#C98F2E" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<ellipse cx="60" cy="96" rx="25" ry="26" fill="#FBF0D2"/>';
+    s += '<path d="M48 90 q4 4 8 0 M58 98 q4 4 8 0 M50 106 q4 4 8 0 M62 112 q3 3 6 0" fill="none" stroke="#D9B26A" stroke-width="2" stroke-linecap="round"/>';
+    var wing = mood === 'happy' || mood === 'wow' ? 'M22 70 q-14 -14 -8 -30 q10 14 16 22 Z' : 'M22 70 q-8 20 6 40 q4 -20 2 -38 Z';
+    var wing2 = mood === 'happy' || mood === 'wow' ? 'M98 70 q14 -14 8 -30 q-10 14 -16 22 Z' : 'M98 70 q8 20 -6 40 q-4 -20 -2 -38 Z';
+    s += '<path class="cx-wing" d="' + wing + '" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path class="cx-wing" d="' + wing2 + '" fill="#A8741F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<circle cx="45" cy="58" r="16" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2.2"/>';
+    s += '<circle cx="75" cy="58" r="16" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2.2"/>';
+    s += '<path d="M61 58 h-1" stroke="' + INK + '" stroke-width="3"/>';
+    s += eyes(45, 75, 58, 7, mood, false);
+    s += '<path d="M54 70 L60 80 L66 70 Z" fill="#E0A82E" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    if (mood === 'wow') s += '<ellipse cx="60" cy="84" rx="3" ry="3.4" fill="' + INK + '"/>';
+    s += '<path d="M44 124 l-4 6 M48 124 l0 7 M52 124 l4 6 M68 124 l-4 6 M72 124 l0 7 M76 124 l4 6" stroke="#E0A82E" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M42 26 Q60 12 78 26 L76 32 Q60 22 44 32 Z" fill="' + INK + '"/><rect x="56" y="10" width="8" height="8" rx="2" fill="#F2C14E" stroke="' + INK + '" stroke-width="1.5"/>';
+    return s;
+  }
+  function pro(mood) {
+    var s = '';
+    s += '<circle cx="30" cy="30" r="13" fill="#25324D" stroke="' + INK + '" stroke-width="2.2"/><circle cx="30" cy="30" r="6" fill="#4A5874"/>';
+    s += '<circle cx="90" cy="30" r="13" fill="#25324D" stroke="' + INK + '" stroke-width="2.2"/><circle cx="90" cy="30" r="6" fill="#4A5874"/>';
+    s += '<ellipse cx="60" cy="102" rx="38" ry="30" fill="#25324D" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<path d="M38 86 L60 108 L82 86 L74 86 L60 99 L46 86 Z" fill="#FBF0D2" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>';
+    var arm = mood === 'happy' || mood === 'wow' ? 'M26 96 q-16 -18 -10 -32 q10 4 16 22' : 'M26 92 q-10 16 0 30 q8 -6 8 -20';
+    var arm2 = mood === 'happy' || mood === 'wow' ? 'M94 96 q16 -18 10 -32 q-10 4 -16 22' : 'M94 92 q10 16 0 30 q-8 -6 -8 -20';
+    s += '<path class="cx-wing" d="' + arm + '" fill="#25324D" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path class="cx-wing" d="' + arm2 + '" fill="#25324D" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<circle cx="60" cy="54" r="34" fill="#25324D" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<path d="M30 80 Q60 96 90 80 L92 88 Q60 104 28 88 Z" fill="#17784E" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += '<path d="M78 90 l10 16 l-10 -2 Z" fill="#17784E" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="66" rx="16" ry="12" fill="#D9B98A" stroke="' + INK + '" stroke-width="1.8"/>';
+    s += '<ellipse cx="60" cy="60" rx="6" ry="4.4" fill="' + INK + '"/>';
+    s += eyes(47, 73, 48, 6.5, mood, true);
+    s += mouth(60, 70, 6, mood);
+    return s;
+  }
+  function con(mood) {
+    var s = '';
+    s += '<path d="M30 42 L26 12 L50 30 Z" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/><circle cx="33" cy="27" r="3.2" fill="#FFFDF8"/>';
+    s += '<path d="M90 42 L94 12 L70 30 Z" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/><circle cx="87" cy="27" r="3.2" fill="#FFFDF8"/>';
+    s += '<path class="cx-tail" d="M92 118 q26 -2 22 -30 q-2 -8 -8 -6 q2 22 -16 26" fill="#D9A35B" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path d="M108 92 l6 -2 M110 100 l5 0" stroke="#7A4E1E" stroke-width="3" stroke-linecap="round"/>';
+    s += '<ellipse cx="60" cy="104" rx="32" ry="26" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<ellipse cx="60" cy="108" rx="18" ry="18" fill="#FBF0D2"/>';
+    s += '<circle cx="40" cy="100" r="3.4" fill="#7A4E1E"/><circle cx="82" cy="98" r="3.4" fill="#7A4E1E"/><circle cx="44" cy="116" r="3" fill="#7A4E1E"/><circle cx="78" cy="114" r="3" fill="#7A4E1E"/>';
+    var arm = mood === 'happy' || mood === 'wow' ? 'M32 98 q-14 -16 -8 -30 q10 4 14 20' : 'M32 96 q-8 14 0 26 q6 -6 6 -18';
+    var arm2 = mood === 'happy' || mood === 'wow' ? 'M88 98 q14 -16 8 -30 q-10 4 -14 20' : 'M88 96 q8 14 0 26 q-6 -6 -6 -18';
+    s += '<path class="cx-wing" d="' + arm + '" fill="#D9A35B" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path class="cx-wing" d="' + arm2 + '" fill="#D9A35B" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="56" rx="34" ry="30" fill="#D9A35B" stroke="' + INK + '" stroke-width="2.4"/>';
+    s += '<path d="M52 30 q-2 8 0 16 M60 28 v18 M68 30 q2 8 0 16" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round"/>';
+    s += '<path d="M50 31 q-3 8 -1 15 M70 31 q3 8 1 15" fill="none" stroke="#7A4E1E" stroke-width="1.6" stroke-linecap="round"/>';
+    s += '<path d="M32 80 Q60 94 88 80 L90 88 Q60 102 30 88 Z" fill="#C2412D" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += '<ellipse cx="60" cy="68" rx="13" ry="9" fill="#FFFDF8" stroke="' + INK + '" stroke-width="1.4"/>';
+    s += '<path d="M56 63 L64 63 L60 68 Z" fill="#E58A7A" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>';
+    s += '<path d="M44 66 l-14 -3 M44 70 l-14 2 M76 66 l14 -3 M76 70 l14 2" stroke="' + INK + '" stroke-width="1.3" stroke-linecap="round"/>';
+    s += eyes(48, 72, 52, 6.5, mood, true);
+    s += mouth(60, 72, 5, mood);
+    return s;
+  }
+  var NAMES = { hoot: ['Coach Hoot', '貓頭鷹教練'], pro: ['Pro the Bear', '正方小熊'], con: ['Con the Cat', '反方石虎'] };
+  function svg(who, mood, opts) {
+    opts = opts || {};
+    mood = mood || 'smile';
+    var body = who === 'pro' ? pro(mood) : who === 'con' ? con(mood) : hoot(mood);
+    var label = NAMES[who] ? NAMES[who][0] + ' · ' + NAMES[who][1] : '';
+    return '<svg class="cx cx-' + who + ' cx-' + mood + (opts.cls ? ' ' + opts.cls : '') + '" viewBox="0 0 120 135" role="img" aria-label="' + label + '"' +
+      (opts.size ? ' width="' + opts.size + '" height="' + Math.round(opts.size * 135 / 120) + '"' : '') + '><g class="cx-body">' + body + '<\/g><\/svg>';
+  }
+  var CSS = '.cx{display:block;overflow:visible}.cx .cx-body{transform-origin:60px 130px}' +
+    '.cx.bob .cx-body{animation:cxBob 3.2s ease-in-out infinite}.cx.cheer .cx-body{animation:cxCheer .7s ease-out 2}' +
+    '.cx.shake .cx-body{animation:cxShake .5s ease-in-out 1}.cx .cx-eyes{transform-box:fill-box;transform-origin:center;animation:cxBlink 5s infinite}' +
+    '.cx-con .cx-tail{transform-box:fill-box;transform-origin:0% 100%;animation:cxTail 2.6s ease-in-out infinite}' +
+    '@keyframes cxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}' +
+    '@keyframes cxCheer{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.04)}70%{transform:translateY(0) scale(.98,1.02)}100%{transform:translateY(0)}}' +
+    '@keyframes cxShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}' +
+    '@keyframes cxBlink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}' +
+    '@keyframes cxTail{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}' +
+    '@media (prefers-reduced-motion:reduce){.cx .cx-body,.cx .cx-eyes,.cx-con .cx-tail{animation:none!important}}';
+  return { svg: svg, CSS: CSS, NAMES: NAMES };
+})();
+if (typeof module !== 'undefined') module.exports = CAST;
+
+</script>
+<script>
+var BUZZ_SETS = [{"n": "Debate basics", "z": "辯論基礎", "q": [{"q": "Who agrees with the resolution?", "z": "誰同意辯題？", "o": ["The Negative team", "The Affirmative team", "The judges", "The chairman"], "a": 1}, {"q": "Who runs the debate and keeps the time?", "z": "誰主持辯論並計時？", "o": ["The Affirmative team", "The judges", "The Negative team", "The chairman"], "a": 3}, {"q": "“Cats are better than dogs …” Which reason is the strongest?", "z": "「貓比狗好……」哪一個理由最有力？", "o": ["… because cats are cleaner.", "… because I like cats.", "… because hot dogs have mustard.", "… because cats have more good things."], "a": 0}, {"q": "“20% of all students walk to school.” What type of support is this?", "z": "這是哪一種支持證據？", "o": ["Example", "Explanation", "Statistic", "Expert opinion"], "a": 2}, {"q": "“According to Dr. Kittilove, most cats are happy alone.” What type of support is this?", "z": "這是哪一種支持證據？", "o": ["Statistic", "Expert opinion", "Example", "Explanation"], "a": 1}, {"q": "“For example, my dog can open the door by itself.” What type of support is this?", "z": "這是哪一種支持證據？", "o": ["Example", "Statistic", "Expert opinion", "Explanation"], "a": 0}, {"q": "“Cats are small, so they eat less food.” What type of support is this?", "z": "這是哪一種支持證據？", "o": ["Statistic", "Example", "Expert opinion", "Explanation"], "a": 3}, {"q": "How many supports does each reason need?", "z": "每個理由需要幾個支持證據？", "o": ["One support", "Two of the same type", "Two of different types", "Five supports"], "a": 2}]}, {"n": "Speeches", "z": "講稿", "q": [{"q": "What is a signpost?", "z": "什麼是路標？", "o": ["The judges' score", "The whole speech", "A short name for a reason", "The resolution"], "a": 2}, {"q": "“Soccer tickets are much cheaper than baseball tickets.” Which signpost fits?", "z": "哪一個路標最適合？", "o": ["COST", "COLOR", "EXCITEMENT", "SIMPLICITY"], "a": 0}, {"q": "Every point has three parts. Which part comes first?", "z": "每個論點有三個部分，第一個是什麼？", "o": ["Supports", "Conclusion", "Summary", "Signpost"], "a": 3}, {"q": "Which team gives the first speech?", "z": "哪一隊先發言？", "o": ["The Negative team", "The Affirmative team", "The team with more people", "The judges choose"], "a": 1}, {"q": "How long is a 2nd speaker's speech?", "z": "第二位講者的演講有多長？", "o": ["1 minute", "2 minutes 30 seconds", "2 minutes", "5 minutes"], "a": 2}, {"q": "Who lists ALL the team's signposts in Introduction 2?", "z": "誰要在「開場 2」說出全隊所有的路標？", "o": ["The 1st speaker", "The 2nd speaker", "The 3rd speaker", "The Final speaker"], "a": 0}, {"q": "Who gives a summary of what every teammate said?", "z": "誰要總結每位隊友說過的內容？", "o": ["The 1st speaker", "The 2nd speaker", "The 3rd speaker", "The Final speaker"], "a": 3}, {"q": "Which part of your speech must be different from every teammate's?", "z": "講稿的哪一部分一定要和隊友不同？", "o": ["Introduction 1", "Your argument", "The greeting", "The resolution"], "a": 1}]}, {"n": "Language of support", "z": "證據句型", "q": [{"q": "“_____ Dr. Tweetman, most birds can sing.”", "z": "空格要填什麼？", "o": ["According to", "For example", "Two out of seven", "If"], "a": 0}, {"q": "“_____, my cat can open the fridge.”", "z": "空格要填什麼？", "o": ["According to", "For example", "If", "Two out of five"], "a": 1}, {"q": "“Technology is getting better, _____ computers are getting faster.”", "z": "空格要填什麼？", "o": ["because of", "if", "so", "according to"], "a": 2}, {"q": "“_____ days of the week begin with the letter S.”", "z": "空格要填什麼？", "o": ["If", "For instance", "According to", "Two out of seven"], "a": 3}, {"q": "“If teachers didn't give tests, students _____ not study.”", "z": "空格要填什麼？", "o": ["would", "are", "was", "does"], "a": 0}, {"q": "Which sentence gives an expert opinion?", "z": "哪一句是專家意見？", "o": ["My friend has a very big dog.", "One out of five families own a cat.", "A recent article in Dog Lover's Magazine stated that dogs need daily walks.", "Cats are independent, so they are easy to keep."], "a": 2}, {"q": "Which sentence gives a statistic?", "z": "哪一句是統計數字？", "o": ["For instance, my frog can jump very high.", "One out of five families own a dog.", "According to Dr. Kittilove, cats are smart.", "If we don't feed our cats, they will be hungry."], "a": 1}, {"q": "Which signpost is the best?", "z": "哪一個路標最好？", "o": ["Because soccer tickets are cheaper in our city", "The first thing I want to say", "Many different good things", "Cost"], "a": 3}]}];
+/* Group C 12/15: cast characters, practice games and the Toolbox. All text that changes is set with textContent. */
+(function () {
+  'use strict';
+  var GKEY = 'debateC-games';
+  function gload() { try { var o = JSON.parse(localStorage.getItem(GKEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+  function gsave(k, v) { try { var o = gload(); o[k] = v; localStorage.setItem(GKEY, JSON.stringify(o)); } catch (e) {} }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function pickOne(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function fmt(s) { var a = Math.abs(s), m = Math.floor(a / 60), x = a % 60; return (s < 0 ? '+' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function setBi(el, en, zh) { el.textContent = en; var z = document.createElement('span'); z.className = 'zh'; z.textContent = zh; el.appendChild(z); }
+
+  /* ---- characters ---- */
+  if (window.CAST) { var css = document.createElement('style'); css.textContent = CAST.CSS; document.head.appendChild(css); }
+  function draw(el, who, mood, cls) {
+    if (!el || !window.CAST) return;
+    el.innerHTML = CAST.svg(who, mood || 'smile', { cls: cls || '' });
+    el.setAttribute('data-cx', who); el.setAttribute('data-mood', mood || 'smile');
+  }
+  $$('[data-cx]').forEach(function (el) { draw(el, el.getAttribute('data-cx'), el.getAttribute('data-mood'), el.getAttribute('data-cls')); });
+
+  /* reaction corner: character + bilingual bubble */
+  function react(slide, mood, en, zh, cls) {
+    var box = $('.gm-say', slide); if (!box) return;
+    draw($('.cxw', box), box.getAttribute('data-who') || 'hoot', mood, cls || '');
+    $('.bub .en', box).textContent = en; $('.bub .zh', box).textContent = zh;
+  }
+  function wrong(btn) { btn.classList.remove('no'); void btn.offsetWidth; btn.classList.add('no'); setTimeout(function () { btn.classList.remove('no'); }, 700); }
+  var RIGHT = [['Yes! Great work.', '答對了！做得好！'], ['Correct!', '正確！'], ['Nice! You found it.', '很棒！你找到了。']];
+
+  /* ---- s1-which: support detective ---- */
+  (function () {
+    var S = document.getElementById('s1-which'); if (!S) return;
+    var HINT = {
+      'Statistic': ['Look again: is there a number you can count?', '再看看：有沒有可以數的數字？'],
+      'Example': ['Look again: is it a real story or case?', '再看看：是不是一個真實的故事或例子？'],
+      'Explanation': ['Look again: does it explain how or why, with “so”?', '再看看：有沒有用 so 說明怎麼樣或為什麼？'],
+      'Expert opinion': ['Look again: who says it? A doctor, a book, a report?', '再看看：是誰說的？醫生、書還是報告？']
+    };
+    S.addEventListener('click', function (e) {
+      var b = e.target.closest('.det .gm-chip'); if (!b) return;
+      var cell = b.closest('.det'); if (cell.classList.contains('on')) return;
+      if (b.hasAttribute('data-ok')) {
+        cell.classList.add('on');
+        if (!$$('.det:not(.on)', S).length) react(S, 'happy', 'All four! You are a support detective.', '四個都對！你是證據偵探！', 'cheer');
+        else { var r = pickOne(RIGHT); react(S, 'happy', r[0], r[1], 'cheer'); }
+      } else {
+        wrong(b);
+        var h = HINT[cell.getAttribute('data-ans')] || ['Try again.', '再試一次。'];
+        react(S, 'think', h[0], h[1]);
+      }
+    });
+  })();
+
+  /* ---- s1-sign: signpost match ---- */
+  (function () {
+    var S = document.getElementById('s1-sign'); if (!S) return;
+    var sps = $$('.spm .sp', S), txs = $$('.spm .tx', S), slots = $$('.spm .m', S);
+    var selSp = null, selTx = null;
+    function slotOf(sp) { return slots[sps.indexOf(sp)]; }
+    function txOf(sp) { var k = sp.getAttribute('data-k'); return txs.filter(function (t) { return t.getAttribute('data-l') === k; })[0]; }
+    function sync() {
+      sps.forEach(function (sp) {
+        var on = slotOf(sp).classList.contains('on'), tx = txOf(sp), got = $('.got', tx);
+        sp.classList.toggle('done', on); tx.classList.toggle('done', on);
+        if (on && !got) { got = document.createElement('span'); got.className = 'got'; got.textContent = sp.textContent; tx.appendChild(got); }
+        if (!on && got) got.parentNode.removeChild(got);
+      });
+    }
+    function clearSel() { if (selSp) selSp.classList.remove('sel'); if (selTx) selTx.classList.remove('sel'); selSp = selTx = null; }
+    function check() {
+      if (!selSp || !selTx) {
+        if (selSp) react(S, 'smile', 'Now tap its reason.', '現在點它的理由。');
+        else if (selTx) react(S, 'smile', 'Now tap its signpost.', '現在點它的路標。');
+        return;
+      }
+      var sp = selSp, tx = selTx;
+      if (sp.getAttribute('data-k') === tx.getAttribute('data-l')) {
+        slotOf(sp).classList.add('on'); clearSel(); sync();
+        if (!$$('.spm .sp:not(.done)', S).length) react(S, 'happy', 'All matched! Short and easy to remember.', '全部配對完成！路標要短、好記。', 'cheer');
+        else react(S, 'happy', 'Match! ' + sp.textContent + ' → reason ' + tx.getAttribute('data-l') + '.', '配對成功！', 'cheer');
+      } else {
+        wrong(tx); tx.classList.remove('sel'); selTx = null;
+        react(S, 'think', 'Not that one. What is the reason about?', '不是這個。這個理由在講什麼？');
+      }
+    }
+    S.addEventListener('click', function (e) {
+      var sp = e.target.closest('.spm .sp'), tx = e.target.closest('.spm .tx');
+      if (sp) {
+        if (sp.classList.contains('done')) return;
+        if (selSp === sp) { sp.classList.remove('sel'); selSp = null; return; }
+        if (selSp) selSp.classList.remove('sel');
+        selSp = sp; sp.classList.add('sel'); check(); return;
+      }
+      if (tx) {
+        if (tx.classList.contains('done')) return;
+        if (selTx === tx) { tx.classList.remove('sel'); selTx = null; return; }
+        if (selTx) selTx.classList.remove('sel');
+        selTx = tx; tx.classList.add('sel'); check(); return;
+      }
+      if (e.target.closest('[data-sreset]')) {
+        slots.forEach(function (m) { m.classList.remove('on'); }); clearSel(); sync();
+        react(S, 'smile', 'Tap a signpost, then its reason.', '先點路標，再點它的理由。'); return;
+      }
+      if (e.target.closest('[data-reveal]')) setTimeout(function () { clearSel(); sync(); }, 0);
+    });
+  })();
+
+  /* ---- s3-fill: tap the missing words ---- */
+  (function () {
+    var S = document.getElementById('s3-fill'); if (!S) return;
+    var cells = $$('.fz', S);
+    function blanks(cell) { var row = cell.previousElementSibling; return row ? $$('.fz-blank', row) : []; }
+    function sync() {
+      cells.forEach(function (c) {
+        var on = c.classList.contains('on');
+        blanks(c).forEach(function (b) { b.textContent = on ? b.getAttribute('data-w') : '\u00a0'; b.classList.toggle('filled', on); });
+      });
+    }
+    S.addEventListener('click', function (e) {
+      if (e.target.closest('[data-reveal]')) { setTimeout(sync, 0); return; }
+      var b = e.target.closest('.fz .gm-chip'); if (!b) return;
+      var c = b.closest('.fz'); if (c.classList.contains('on')) return;
+      if (b.hasAttribute('data-ok')) {
+        c.classList.add('on'); sync();
+        if (!$$('.fz:not(.on)', S).length) react(S, 'happy', 'All five! You know the language of support.', '五題全對！你會用證據的句型了！', 'cheer');
+        else { var r = pickOne(RIGHT); react(S, 'happy', r[0], r[1], 'cheer'); }
+      } else {
+        wrong(b); react(S, 'think', c.getAttribute('data-hint') || 'Try again.', c.getAttribute('data-hintzh') || '再試一次。');
+      }
+    });
+    sync();
+  })();
+
+  /* ---- Toolbox: buzzer quiz ---- */
+  (function () {
+    var S = document.getElementById('tb-buzz'); if (!S || !window.BUZZ_SETS || !BUZZ_SETS.length) return;
+    var LET = 'ABCDEFGH'.split('');
+    var st = gload().buzz || {};
+    var set = parseInt(st.set, 10), qi = parseInt(st.qi, 10), scores = {};
+    if (!(set >= 0 && set < BUZZ_SETS.length)) set = 0;
+    if (!(qi >= 0)) qi = 0;
+    LET.forEach(function (k) { var v = parseInt((st.scores || {})[k], 10); scores[k] = v > 0 && v < 1000 ? v : 0; });
+    var bq = $('.bq', S), ops = $$('.op', S), teams = $$('.tm', S), showB = $('.bshow', S), hoot = $('.sbh .cxw', S);
+    function save() { gsave('buzz', { set: set, qi: qi, scores: scores }); }
+    function paintQ() {
+      var qs = BUZZ_SETS[set].q; if (!(qi < qs.length)) qi = 0;
+      var q = qs[qi];
+      bq.classList.remove('show'); showB.textContent = 'Show answer · 看答案';
+      $$('.sets button', S).forEach(function (b) { var on = +b.getAttribute('data-set') === set; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      $('.qi', S).textContent = qi + 1; $('.qc', S).textContent = qs.length;
+      $('.qt', S).textContent = q.q; $('.qz', S).textContent = q.z || '';
+      ops.forEach(function (o, i) { $('.ot', o).textContent = q.o[i] || ''; o.hidden = !q.o[i]; o.classList.remove('right', 'picked'); });
+      $('.bprev', S).disabled = qi === 0; $('.bnext', S).disabled = qi === qs.length - 1;
+      save();
+    }
+    function paintScores(popK) {
+      var max = 0; LET.forEach(function (k) { if (scores[k] > max) max = scores[k]; });
+      teams.forEach(function (t) {
+        var k = t.getAttribute('data-t'), v = scores[k] || 0;
+        $('.pt', t).textContent = v; t.classList.toggle('lead', max > 0 && v === max);
+        if (popK === k) { t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); }
+      });
+    }
+    S.addEventListener('click', function (e) {
+      var b;
+      if ((b = e.target.closest('.sets button'))) { set = +b.getAttribute('data-set'); qi = 0; paintQ(); return; }
+      if (e.target.closest('.bprev')) { qi = Math.max(0, qi - 1); paintQ(); return; }
+      if (e.target.closest('.bnext')) { qi = Math.min(BUZZ_SETS[set].q.length - 1, qi + 1); paintQ(); return; }
+      if (e.target.closest('.bshow')) {
+        var on = !bq.classList.contains('show'), a = BUZZ_SETS[set].q[qi].a;
+        ops.forEach(function (o, i) { o.classList.toggle('right', on && i === a); });
+        bq.classList.toggle('show', on);
+        showB.textContent = on ? 'Hide answer · 隱藏答案' : 'Show answer · 看答案'; return;
+      }
+      if ((b = e.target.closest('.op'))) { var was = b.classList.contains('picked'); ops.forEach(function (o) { o.classList.remove('picked'); }); if (!was) b.classList.add('picked'); return; }
+      if ((b = e.target.closest('.tm button'))) {
+        var k = b.closest('.tm').getAttribute('data-t'), d = b.classList.contains('pl') ? 1 : -1;
+        scores[k] = Math.max(0, Math.min(999, (scores[k] || 0) + d)); save(); paintScores(d > 0 ? k : null);
+        if (d > 0) draw(hoot, 'hoot', 'happy', 'cheer');
+        return;
+      }
+      if ((b = e.target.closest('.sbreset'))) {
+        if (b.getAttribute('data-arm')) {
+          LET.forEach(function (k) { scores[k] = 0; }); save(); paintScores(); draw(hoot, 'hoot', 'smile', '');
+          b.removeAttribute('data-arm'); b.textContent = 'Reset scores · 分數歸零';
+        } else {
+          b.setAttribute('data-arm', '1'); b.textContent = 'Tap again to reset · 再按一次歸零';
+          setTimeout(function () { if (b.getAttribute('data-arm')) { b.removeAttribute('data-arm'); b.textContent = 'Reset scores · 分數歸零'; } }, 3000);
+        }
+      }
+    });
+    paintQ(); paintScores();
+  })();
+
+  /* ---- Toolbox: team spinner ---- */
+  (function () {
+    var S = document.getElementById('tb-spin'); if (!S) return;
+    var LET = 'ABCDEFGH'.split('');
+    var g = $('.wg', S), res = $('.sres', S), rl = $('.rl', S), rt = $('.rt', S), rmw = $('.rmw', S);
+    var st = gload().spin || {}, out = {};
+    (Array.isArray(st.out) ? st.out : []).forEach(function (t) { if (LET.indexOf(t) >= 0) out[t] = 1; });
+    if (typeof st.rm === 'boolean') rmw.checked = st.rm;
+    var rot = 0, busy = false;
+    function save() { gsave('spin', { out: Object.keys(out), rm: rmw.checked }); }
+    function paint() {
+      LET.forEach(function (t) {
+        var o = !!out[t];
+        $$('[data-t="' + t + '"]', S).forEach(function (el) {
+          if (el.classList) el.classList.toggle('out', o);
+          if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', o ? 'false' : 'true');
+        });
+      });
+    }
+    function setRes(letter, en, zh, mood, got) {
+      rl.textContent = letter; setBi(rt, en, zh);
+      draw($('.cxw', res), 'hoot', mood, got ? 'cheer' : '');
+      res.classList.remove('got'); if (got) { void res.offsetWidth; res.classList.add('got'); }
+    }
+    function spin() {
+      if (busy) return;
+      var pool = LET.filter(function (t) { return !out[t]; });
+      if (!pool.length) { setRes('–', 'No teams left. Put them all back.', '轉盤上沒有隊伍了，請全部放回。', 'oops'); return; }
+      var pick = pool[Math.floor(Math.random() * pool.length)], i = LET.indexOf(pick);
+      var cur = ((rot % 360) + 360) % 360, delta = (((-i * 45 - cur) % 360) + 360) % 360;
+      rot += 360 * 5 + delta + (Math.random() * 2 - 1) * 15;
+      busy = true; S.setAttribute('data-spinning', '1'); S.removeAttribute('data-result');
+      setRes('…', 'Spinning …', '轉呀轉……', 'wow');
+      g.style.transform = 'rotate(' + rot + 'deg)';
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () {
+        busy = false; S.removeAttribute('data-spinning'); S.setAttribute('data-result', pick);
+        setRes(pick, 'Team ' + pick + '!', pick + ' 隊！', 'happy', true);
+        if (rmw.checked) { out[pick] = 1; paint(); save(); }
+      }, reduce ? 450 : 3750);
+    }
+    S.addEventListener('click', function (e) {
+      var b;
+      if (e.target.closest('.hub') || e.target.closest('.spgo')) { spin(); return; }
+      if ((b = e.target.closest('.tchips button'))) { if (busy) return; var t = b.getAttribute('data-t'); if (out[t]) delete out[t]; else out[t] = 1; paint(); save(); return; }
+      if (e.target.closest('.spreset')) { if (busy) return; out = {}; paint(); save(); setRes('?', 'Tap SPIN', '按下 SPIN', 'think'); }
+    });
+    rmw.addEventListener('change', save);
+    paint();
+  })();
+
+  /* ---- Toolbox: debate timer with the chairman's bell ---- */
+  (function () {
+    var S = document.getElementById('tb-timer'); if (!S) return;
+    var SP; try { SP = JSON.parse($('.dt', S).getAttribute('data-speeches')); } catch (e) { return; }
+    var panel = $('.dpanel', S), clock = $('.dclock', S), sig = $('.dsig', S), go = $('.dgo', S), bon = $('.dbon', S);
+    var who = $('.dwho .cxw', S), side = $('.dside', S), role = $('.drole', S), btns = $$('.dsp', S);
+    var i = 0, total = SP[0][3], left = total, remain = total * 1000, endAt = 0, h = null, rang30 = false, rang0 = false, lastLook = '';
+    var st = gload().timer || {}; if (typeof st.bell === 'boolean') bon.checked = st.bell;
+    window.__deckBells = window.__deckBells || [];
+    var AC = null, master = null;
+    function audio() {
+      if (AC) { if (AC.state === 'suspended' && AC.resume) { try { var r = AC.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} } return AC; }
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+      try { AC = new C(); master = AC.createGain(); master.gain.value = 0.55; master.connect(AC.destination); if (AC.state === 'suspended' && AC.resume) { var r0 = AC.resume(); if (r0 && r0.catch) r0.catch(function () {}); } } catch (e) { AC = null; }
+      return AC;
+    }
+    function strike(t) {
+      var env = AC.createGain(); env.connect(master);
+      env.gain.setValueAtTime(0.0001, t); env.gain.exponentialRampToValueAtTime(1, t + 0.008); env.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
+      [[1, 1], [2, 0.32], [2.76, 0.5], [5.4, 0.2], [8.93, 0.08]].forEach(function (p) {
+        var o = AC.createOscillator(), a = AC.createGain();
+        o.type = 'sine'; o.frequency.value = 1180 * p[0]; a.gain.value = p[1] * 0.3;
+        o.connect(a); a.connect(env); o.start(t); o.stop(t + 2);
+      });
+    }
+    function flash() { panel.classList.remove('ring'); void panel.offsetWidth; panel.classList.add('ring'); }
+    function ring(n) {
+      window.__deckBells.push({ n: n, left: left, speech: i, sound: bon.checked });
+      flash();
+      if (!bon.checked) return;
+      var c = audio(); if (!c) return;
+      for (var k = 0; k < n; k++) strike(c.currentTime + 0.03 + k * 0.6);
+    }
+    function paint() {
+      var sp = SP[i], aff = sp[0] === 'a';
+      btns.forEach(function (b, k) { b.classList.toggle('cur', k === i); b.classList.toggle('done', k < i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      setBi(side, aff ? 'Affirmative' : 'Negative', aff ? '正方' : '反方');
+      side.style.color = aff ? 'var(--aff)' : 'var(--neg)';
+      role.textContent = sp[1] + ' speaker · ' + (aff ? '正方' : '反方') + sp[2];
+      clock.textContent = fmt(left);
+      var ph = left <= 0 ? 'over' : (h && left <= 30) ? 'warn' : h ? 'go' : '';
+      panel.classList.toggle('go', ph === 'go'); panel.classList.toggle('warn', ph === 'warn'); panel.classList.toggle('over', ph === 'over');
+      if (sig.getAttribute('data-ph') !== ph + i) {
+        sig.setAttribute('data-ph', ph + i);
+        var m = ph === 'over' ? ['Time is up. Finish your sentence.', '時間到，把這句話說完。'] : ph === 'warn' ? ['30 seconds left. Start your conclusion.', '剩 30 秒，開始結論。']
+          : ph === 'go' ? ['Speak!', '開始發言！'] : ['Press Start when the speaker is ready.', '講者準備好就按開始。'];
+        setBi(sig, m[0], m[1]);
+      }
+      var mood = ph === 'over' ? 'oops' : ph === 'warn' ? 'wow' : 'smile', look = sp[0] + mood + (ph === 'go');
+      if (look !== lastLook) { lastLook = look; draw(who, aff ? 'pro' : 'con', mood, ph === 'go' ? 'bob' : ''); }
+      go.textContent = h ? 'Pause · 暫停' : (left < total ? 'Continue · 繼續' : 'Start · 開始');
+    }
+    function tick() {
+      remain = endAt - Date.now(); left = Math.ceil(remain / 1000);
+      if (!rang30 && total > 30 && left <= 30 && left > 0) { rang30 = true; ring(1); }
+      if (!rang0 && left <= 0) { rang0 = true; rang30 = true; ring(2); }
+      paint();
+    }
+    function start() { audio(); endAt = Date.now() + remain; h = setInterval(tick, 200); paint(); }
+    function pause() { if (h) { clearInterval(h); h = null; remain = endAt - Date.now(); left = Math.ceil(remain / 1000); } paint(); }
+    function select(k) { if (h) { clearInterval(h); h = null; } i = Math.max(0, Math.min(SP.length - 1, k)); total = SP[i][3]; left = total; remain = total * 1000; rang30 = rang0 = false; paint(); }
+    S.addEventListener('click', function (e) {
+      var b;
+      if (e.target.closest('.dgo')) { if (h) pause(); else start(); return; }
+      if (e.target.closest('.dreset')) { select(i); return; }
+      if (e.target.closest('.dnext')) { select(i + 1); return; }
+      if (e.target.closest('.dprev')) { select(i - 1); return; }
+      if ((b = e.target.closest('.dsp'))) { select(+b.getAttribute('data-i')); return; }
+      if (e.target.closest('.dtest')) { var c = audio(); flash(); if (c) strike(c.currentTime + 0.03); }
+    });
+    bon.addEventListener('change', function () { gsave('timer', { bell: bon.checked }); });
+    select(0);
+  })();
+
+  /* ---- Toolbox: speech order puzzle ---- */
+  (function () {
+    var S = document.getElementById('tb-order'); if (!S) return;
+    var SP; try { SP = JSON.parse($('.ord', S).getAttribute('data-speeches')); } catch (e) { return; }
+    var pool = $('.opool', S), chips = $$('.ochip', S), slots = $$('.osl', S), next = 0;
+    var HINTS = [['Who speaks first? The team that wants the change.', '誰先發言？想要改變的那一隊。']];
+    for (var k = 1; k <= 5; k++) HINTS.push(['Teams take turns: one Affirmative, then one Negative.', '兩隊輪流：一位正方，再一位反方。']);
+    HINTS.push(['Look again: the Negative Final comes before the last speech.', '再看看：最後一篇之前是反方結辯。']);
+    HINTS.push(['The Affirmative speaks first and last.', '正方第一個和最後一個發言。']);
+    function chipOf(k) { return chips.filter(function (c) { return +c.getAttribute('data-k') === k; })[0]; }
+    function shuffle() {
+      var a = chips.slice();
+      for (var n = a.length - 1; n > 0; n--) { var j = Math.floor(Math.random() * (n + 1)), t = a[n]; a[n] = a[j]; a[j] = t; }
+      if (a.every(function (c, n) { return +c.getAttribute('data-k') === n; })) a.push(a.shift());
+      a.forEach(function (c) { c.hidden = false; pool.appendChild(c); });
+    }
+    function clearSlots() { slots.forEach(function (s) { s.className = 'osl'; $('.oc', s).textContent = ''; $('em', s).textContent = ''; }); next = 0; }
+    function place(k, fresh) {
+      var sp = SP[k], s = slots[k], aff = sp[0] === 'a';
+      s.className = 'osl ' + sp[0] + (fresh ? ' fresh' : '');
+      setBi($('.oc', s), (aff ? 'Aff ' : 'Neg ') + sp[1], (aff ? '正方' : '反方') + sp[2]);
+      $('em', s).textContent = fmt(sp[3]);
+      chipOf(k).hidden = true;
+    }
+    S.addEventListener('click', function (e) {
+      var c = e.target.closest('.ochip');
+      if (c) {
+        var k = +c.getAttribute('data-k');
+        if (k === next) {
+          place(k, true); next++;
+          if (next === SP.length) react(S, 'happy', 'You built the whole debate!', '你排好整場辯論了！', 'cheer');
+          else react(S, 'happy', 'Yes! Who speaks next?', '對了！下一位是誰？', 'cheer');
+        } else { wrong(c); react(S, 'think', HINTS[next][0], HINTS[next][1]); }
+        return;
+      }
+      if (e.target.closest('.oshuf')) { clearSlots(); shuffle(); react(S, 'smile', 'Who speaks first?', '誰第一個發言？'); return; }
+      if (e.target.closest('.oshow')) {
+        for (var n = next; n < SP.length; n++) place(n, false);
+        next = SP.length; react(S, 'smile', 'Teams take turns. The Affirmative speaks first and last.', '兩隊輪流，正方第一個和最後一個發言。');
+      }
+    });
+    shuffle();
+  })();
+
+  /* ---- Toolbox: strong or weak ---- */
+  (function () {
+    var S = document.getElementById('tb-sort'); if (!S) return;
+    var cards = $$('.scard', S), sn = $('.sn', S);
+    function score() {
+      var ok = cards.filter(function (c) { return c.classList.contains('is-right'); }).length;
+      var done = cards.filter(function (c) { return c.classList.contains('is-right') || c.classList.contains('is-wrong'); }).length;
+      sn.textContent = ok; return [ok, done];
+    }
+    S.addEventListener('click', function (e) {
+      var b = e.target.closest('.sbtn button');
+      if (b) {
+        var c = b.closest('.scard'); if (c.classList.contains('is-right') || c.classList.contains('is-wrong')) return;
+        var strong = c.getAttribute('data-s') === '1', ok = (b.getAttribute('data-v') === '1') === strong;
+        c.classList.add(ok ? 'is-right' : 'is-wrong');
+        setBi($('.sfb', c), (ok ? '✓ Right! ' : '✗ No. ') + c.getAttribute('data-why'), (ok ? '答對了！' : '答錯了。') + c.getAttribute('data-whyzh'));
+        var r = score();
+        if (r[1] === cards.length) react(S, r[0] >= 6 ? 'happy' : 'think', 'You got ' + r[0] + ' of 8 right!', '八題答對 ' + r[0] + ' 題！', r[0] >= 6 ? 'cheer' : '');
+        else if (ok) { var x = pickOne(RIGHT); react(S, 'happy', x[0], x[1], 'cheer'); }
+        else react(S, 'oops', 'Not quite. Read why.', '不太對，看看原因。');
+        return;
+      }
+      if (e.target.closest('.sreset')) {
+        cards.forEach(function (c) { c.classList.remove('is-right', 'is-wrong'); $('.sfb', c).textContent = ''; });
+        score(); react(S, 'smile', 'Strong reasons are logical, specific and convincing.', '有力的理由：合乎邏輯、具體清楚、有說服力。');
+      }
+    });
+  })();
+})();
+
 </script>
 </body>
 </html>
