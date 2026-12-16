@@ -333,7 +333,7 @@ footer{margin-top:34px;color:var(--muted);font-size:.85rem}
         </div>
         <div class="hwbox has-talk" data-cast="hoot|smile|hw1|">
           <span class="label" style="margin:0;color:var(--hw)">Homework 1 · My Reasons · in class<span class="zh">作業 1：我的理由（課堂上完成）</span></span>
-          <span class="due">Write it in class · finish by 11:59 PM on Wed 12/16 · on the Team Board<span class="zh">課堂上寫，12/16（三）晚上 11:59 前完成，交在 Team Board</span></span>
+          <span class="due">Write it in class · finish by 3:00 PM on Wed 12/16 · on the Team Board<span class="zh">課堂上寫，12/16（三）下午 3:00 前完成，交在 Team Board</span></span>
           <p>For each of <b>your</b> reasons: a signpost (1–2 words), the reason (one sentence), and 2 supports of different types.</p>
           <p class="zh">針對你負責的每個理由：寫出路標（1–2 個字）、理由（一句話）、兩個不同類型的支持證據。</p>
         </div>
@@ -1023,7 +1023,7 @@ var CASTTALK = (function () {
   ];
   var OFF = { '2026-12-02': ['midterm exams', '期中考'], '2026-12-23': ['field trip', '校外教學'] };
   var HW = [
-    { due: '2026-12-16T23:59:00+08:00', en: 'Homework 1 · My Reasons', zh: '作業 1：我的理由', where: ['Team Board → My Reasons', 'Team Board →「My Reasons 我的理由」'] },
+    { due: '2026-12-16T15:00:00+08:00', at: ['3:00 PM', '下午 3:00'], en: 'Homework 1 · My Reasons', zh: '作業 1：我的理由', where: ['Team Board → My Reasons', 'Team Board →「My Reasons 我的理由」'] },
     { due: '2026-12-27T23:59:00+08:00', en: 'Homework 2 · Speech draft', zh: '作業 2：講稿草稿', where: ['Team Board → My Speech → Draft', 'Team Board →「My Speech 我的講稿」→ 草稿'] },
     { due: '2027-01-03T23:59:00+08:00', en: 'Homework 3 · Final speech', zh: '作業 3：最終講稿', where: ['Team Board → My Speech → Final', 'Team Board →「My Speech 我的講稿」→ 最終'] }
   ];
@@ -1055,8 +1055,9 @@ var CASTTALK = (function () {
     if (hw) {
       var dd = tpDate(Date.parse(hw.due)), hw_w = when(today, dd), hdw = dow(dd);
       var tonight = hw_w[0] === 'today';
-      tips.push(['Next homework: ' + hw.en + ', due ' + (tonight ? 'tonight' : hdw[0] + ' ' + md(dd)) + ' at 11:59 PM. Do it on the ' + hw.where[0] + '.',
-        '下一個作業：' + hw.zh + '，' + (tonight ? '今天晚上' : md(dd) + '（' + hdw[1] + '）晚上') + ' 11:59 前完成，交在 ' + hw.where[1] + '。', (tonight || hw_w[0] === 'tomorrow') ? 'nervous' : 'wink']);
+      var at = hw.at || ['11:59 PM', '晚上 11:59'];
+      tips.push(['Next homework: ' + hw.en + ', due ' + (tonight ? (hw.at ? 'today' : 'tonight') : hdw[0] + ' ' + md(dd)) + ' at ' + at[0] + '. Do it on the ' + hw.where[0] + '.',
+        '下一個作業：' + hw.zh + '，' + (tonight ? '今天' : md(dd) + '（' + hdw[1] + '）') + at[1] + ' 前完成，交在 ' + hw.where[1] + '。', (tonight || hw_w[0] === 'tomorrow') ? 'nervous' : 'wink']);
     } else {
       tips.push(['No more homework. Practice your speech aloud with your cue cards!', '沒有作業了。拿著提示卡大聲練習講稿！', 'determined']);
     }
